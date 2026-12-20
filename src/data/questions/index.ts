@@ -4,11 +4,13 @@ import { QUANTUM } from './quantum.js';
 import { MATHEMATICS } from './mathematics.js';
 import { ASTRONOMY } from './astronomy.js';
 import { CURIOSITIES } from './curiosities.js';
+import { FOUNDATIONS } from './foundations.js';
 import type { Discipline, QuestionSpec } from './types.js';
 
 export const QUESTION_BANK: QuestionSpec[] = [
   ...CHEMISTRY, ...PHYSICS, ...QUANTUM,
   ...MATHEMATICS, ...ASTRONOMY, ...CURIOSITIES,
+  ...FOUNDATIONS,
 ];
 
 export function byDiscipline(d: Discipline): QuestionSpec[] {
