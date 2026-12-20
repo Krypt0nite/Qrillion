@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+*.log
+.env
+.env.local
+.env*.local
+prisma/*.db
+qrillion.db
+prisma/*.db-journal
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+.cache/
