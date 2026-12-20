@@ -221,3 +221,35 @@ export const ELEMENT_ALIASES: Record<string, string[]> = {
   Niobium: ['columbium'],
   Roentgenium: ['rontgenium', 'roentgenium'],
 };
+
+/**
+ * Curated familiarity weights: roughly "out of 100 students asked to name an
+ * element, how many would reach for this one?". These are deliberate priors,
+ * not measurements. `npm run priors:fetch` overwrites them with real Wikipedia
+ * pageview ratios where an article can be resolved; until then they give the
+ * Bayesian prior something defensible to start from.
+ *
+ * Anything not listed falls back to CATEGORY_FAMILIARITY below.
+ */
+export const ELEMENT_FAMILIARITY: Record<string, number> = {
+  H: 95, O: 94, C: 92, N: 80, He: 78, Au: 76, Fe: 74, Na: 70, Cl: 62,
+  Ca: 56, Ag: 54, Cu: 52, Al: 50, S: 48, P: 44, K: 44, Mg: 42, Zn: 38,
+  Si: 36, U: 36, Pb: 34, Hg: 33, Ne: 32, Li: 32, Ar: 28, F: 28, Ni: 24,
+  Sn: 22, Pt: 22, I: 22, Br: 20, Ti: 20, Cr: 18, Mn: 16, Co: 14, Ba: 12,
+  Kr: 12, Xe: 12, Ra: 12, W: 11, Pu: 11, B: 11, Be: 10, As: 10, Rn: 9,
+  Bi: 8, Sr: 8, Cs: 8, Mo: 7, Zr: 6, Cd: 6, Se: 6, V: 6, Pd: 5, Rb: 5,
+  Po: 5, Tc: 5, Th: 5, Ce: 4, La: 4, Nd: 4, Ir: 4, Os: 4, Sb: 4, Te: 3,
+  Ga: 3, Ge: 3, In: 3, Tl: 3, Nb: 3, Ta: 3, Re: 2, Rh: 2, Ru: 2, Hf: 2,
+  Y: 3, Sc: 3, Ac: 2, Pa: 2, Np: 2, Am: 2, Cm: 2, Fr: 3, At: 3, Og: 4,
+};
+
+/** Fallback familiarity by category, for elements absent from the map above. */
+export const CATEGORY_FAMILIARITY: Record<ElementCategory, number> = {
+  'alkali metal': 6, 'alkaline earth metal': 5, 'transition metal': 4,
+  'post-transition metal': 3, metalloid: 3, 'reactive nonmetal': 6,
+  halogen: 8, 'noble gas': 8, lanthanide: 1.2, actinide: 1.2, unknown: 1,
+};
+
+export function familiarity(e: ChemElement): number {
+  return ELEMENT_FAMILIARITY[e.symbol] ?? CATEGORY_FAMILIARITY[e.category];
+}
