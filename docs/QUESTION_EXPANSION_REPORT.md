@@ -193,6 +193,13 @@ suggestions, not as evidence.
 `npm run priors:fetch` was run against the live Wikimedia pageviews API for the
 new answers, rate-limited and additive, under the generic user agent
 `qrillion-dataset-builder/0.1`. It does not send any user or project identity.
+The cache grew from 2,473 to **2,696 titles**, 2,600 with pageview data and 96
+absent.
+
+`scripts/score-report.ts` was re-run afterwards. The cold-start distribution is
+**unchanged**: min 10, p10 15, p25 27, median 50, p75 74, p90 93, max 100, mean
+51.4, and **flat pools 0**. All twelve new pools span roughly 15 to 100, so none
+of them scores in a narrow band.
 
 ### Seeding
 
