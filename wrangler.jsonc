@@ -24,7 +24,7 @@
     {
       "binding": "DB",
       "database_name": "qrillion",
-      "database_id": "PLACEHOLDER_RUN_cf:db:create",
+      "database_id": "2529735f-5a3b-471e-bced-49fc7e63e8bc",
       "migrations_dir": "prisma/migrations"
     }
   ],

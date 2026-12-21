@@ -3,9 +3,9 @@
 The target is Cloudflare Workers with D1. The app runs on `workerd`, the
 question bank lives in D1, and there is no other infrastructure.
 
-**Nothing has been deployed yet.** No Cloudflare account has been touched. The
-steps below have all been exercised locally against real `workerd` and a real
-local D1, except the three marked otherwise.
+**Deployed and verified live at <https://qrillion.combio-worker.workers.dev>.**
+Every step below has been carried out against the real account, and the
+66-check end-to-end gate passes against the deployed instance.
 
 Read [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) first.
 
@@ -21,9 +21,12 @@ Read [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) first.
 | D1 seed | **Verified.** 3,744 upserts, 166 questions / 3,396 answers / 16 achievements, in 10 chunks. |
 | The app running on `workerd` against D1 | **Verified.** Full 66-check end-to-end gate passes: registration, scrypt login, all seven rounds, scoring, both leaderboards, account changes, rate limiting. |
 | Node path still intact | **Verified.** 219/219 tests, `next build` succeeds, `eslint` clean. |
-| `wrangler d1 create` on a real account | **Not done.** Needs your credentials. |
-| `npm run cf:deploy` to a real account | **Not done.** Needs your credentials. |
-| Custom domain, DNS, TLS | **Not done.** |
+| `wrangler d1 create` on the real account | **Done.** D1 `qrillion`, region APAC. |
+| `npm run cf:deploy` | **Done.** Version `e618f7fa`, Worker startup 261 ms. |
+| Remote schema + seed | **Done.** 30 queries, then 3,744 upserts: 166 / 3,396 / 16. |
+| The 66-check gate against the live URL | **Verified.** 66 passed, 0 failed. |
+| All 11 page routes live | **Verified.** 10 x 200, unknown path 404. |
+| Custom domain, DNS, TLS | **Not done.** Running on the `workers.dev` subdomain. |
 | Backups, monitoring beyond Workers' built-in observability | **Not built.** |
 | Load testing | **Not done.** |
 
