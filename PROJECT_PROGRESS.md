@@ -442,6 +442,55 @@ max 582,448.
 
 ---
 
+## Content expansion · 2026-12-21
+
+Two new sets, 32 questions, written after the phase gates had all passed and
+re-verified against every one of them.
+
+**Foundations B — 22 questions at tiers 1 to 3.** The bank had grown
+top-heavy: tiers 1, 2 and 3 held 10, 13 and 20 questions against 25, 26 and
+25 in the middle, so round one of the daily run repeated roughly every ten
+days while round five did not repeat for a month. That is backwards, since
+the shallow rounds are the ones every player sees. Added across all six
+disciplines: laboratory apparatus, optical components, moons, branches of
+mathematics, quantum phenomena, Greek letters, everyday compounds and circuit
+components at tier 1; units named for people, polyatomic ions, stars, school
+theorems, atomic models, elements named for places, oxidising agents and
+separation techniques at tier 2; coordinate systems, sky catalogues, quantum
+gates, catalysts, forces and kinds of radiation at tier 3.
+
+**Deep End — 10 questions at tier 7.** Pericyclic reactions, organometallic
+elementary steps, fluid and plasma instabilities, condensed-matter phases,
+no-go theorems, function spaces, sporadic simple groups, radio source
+classes, astrophysical limits, and paradoxes in physics.
+
+**Tiers now read 18/21/26/25/26/25/25** across **166 questions and 3,396
+answers**, mean pool 20.5. Every depth band is level.
+
+**Eight new source references, each fetched and checked before being written
+down:** NASA JPL Solar System Dynamics, the IAU Working Group on Star Names,
+the NIST Digital Library of Mathematical Functions, GroupNames, NIST Physical
+Reference Data, the NASA/IPAC Extragalactic Database, the Stanford
+Encyclopedia of Philosophy, and the NASA Astrophysics Data System. One
+candidate URL was rejected on a 404 and replaced rather than guessed at.
+
+**Priors.** The Wikimedia cache grew from 1,509 titles to 2,331 as the bank
+grew; 2,246 resolved and 85 are genuinely absent from Wikipedia. The last
+seed blended 3,148 of 3,396 answers, up from 1,710 of 2,708 before any of
+this.
+
+**Re-verified after both sets:** dataset gate PASS with 0 errors, `tsc`
+clean, `eslint` clean, **219/219 tests** including the exhaustive matcher
+cross-check over every shipped answer, production build succeeds, **e2e
+66/66** against the rebuilt server, contrast audit 22/0. The cold-start score
+distribution is unmoved throughout: min 10, p25 27, median 50, p75 75,
+max 100, **flat pools 0**.
+
+Two issues in `KNOWN_ISSUES.md` closed as a result: thin deep tiers, and
+partially fetched priors.
+
+---
+
 ## Phase 10 — Delivery · PARTIAL
 
 `README.md`, `ARCHITECTURE.md` and this file exist. Nothing has been deployed,

@@ -86,6 +86,12 @@ export const SRC = {
   kurti: { label: 'Kurti & Czako, Strategic Applications of Named Reactions', url: 'https://www.sciencedirect.com/book/9780124297852/' },
   jplsat: { label: 'NASA JPL Solar System Dynamics — Planetary Satellite Discovery Circumstances', url: 'https://ssd.jpl.nasa.gov/sats/discovery.html' },
   iauwgsn: { label: 'IAU Working Group on Star Names — Catalog of Star Names', url: 'https://exopla.net/star-names/' },
+  dlmf: { label: 'NIST Digital Library of Mathematical Functions', url: 'https://dlmf.nist.gov/' },
+  groupnames: { label: 'GroupNames — database of finite groups (University of Bristol)', url: 'https://people.maths.bris.ac.uk/~matyd/GroupNames/' },
+  nistphys: { label: 'NIST Physical Reference Data', url: 'https://www.nist.gov/pml/productsservices/physical-reference-data' },
+  ned: { label: 'NASA/IPAC Extragalactic Database (NED)', url: 'https://ned.ipac.caltech.edu/' },
+  sep: { label: 'Stanford Encyclopedia of Philosophy', url: 'https://plato.stanford.edu/' },
+  ads: { label: 'NASA Astrophysics Data System', url: 'https://ui.adsabs.harvard.edu/' },
 } as const satisfies Record<string, SourceRef>;
 
 /** Build an AnswerSpec compactly. */

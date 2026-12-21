@@ -62,35 +62,40 @@ two hours. It runs opportunistically, on the paths a player is already
 waiting on a round trip for, so there is still no cron job — which does mean
 a dead room lingers until *somebody* opens the Arena.
 
-### 6. Tier 7 is still the thinnest band
+### 6. Tier depth — resolved
 
-14 questions at maximum depth, against 21–23 in each of tiers 4, 5 and 6.
-Comfortable for daily play, which needs exactly one tier-7 question per run,
-but a player doing many Expert runs will see repeats sooner than elsewhere.
+**Closed.** The bank is now level across every depth tier: 18, 21, 26, 25,
+26, 25 and 25 questions at tiers 1 to 7, over 166 questions and 3,396
+answers. No round of the daily run repeats sooner than any other, which was
+the actual complaint behind this entry — round one used to recur about every
+ten days while round five did not recur for a month.
 
-**Workaround:** none needed for daily play. More depth is the highest-value
-content task remaining.
+Mean pool size is 20.5 answers. The shallow tiers were filled without
+shortening their tails: a tier-1 prompt still offers twenty-odd answers
+almost nobody picks, which is what makes an easy prompt worth playing.
 
-### 7. Pageview priors: 556 answers still fall back to a curated prior
+### 7. Pageview priors: 248 answers still fall back to a curated prior
 
-**Resolved as far as Wikimedia allows.** `src/data/priors.json` now holds all
-1,509 article titles the bank references: 1,447 resolved to real monthly
-pageview figures and 62 have no Wikipedia article at all, so there is nothing
-left to fetch. The last seed blended 2,152 of 2,708 answers with pageview
-signal and left 556 on their curated prior.
+**Resolved as far as Wikimedia allows.** `src/data/priors.json` holds every
+article title the bank referenced at the last fetch: 2,246 resolved to real
+monthly pageview figures and 85 have no Wikipedia article at all. The last
+seed blended **3,148 of 3,396** answers with pageview signal and left 248 on
+their curated prior.
 
-The gap is not a fetch failure. It is answers whose wiki handle is absent
-(those 62 titles) plus answers the seeder declined to blend. Every such answer
-still carries a hand-set curated prior, and the seeder records `priorSource`
-as `curated` or `blended` per answer, so the split is inspectable in the
-database. Scoring is correct either way; the blended answers are simply better
-calibrated. The cold-start distribution is unchanged by the recalibration:
-min 10, median 51, max 100, zero flat pools.
+Most of that remainder is the newest tier-7 set, whose titles were added
+after the fetch and are picked up by the next run. The rest are answers whose
+wiki handle genuinely has no article. Every such answer still carries a
+hand-set curated prior, and the seeder records `priorSource` as `curated` or
+`blended` per answer, so the split is inspectable in the database. Scoring is
+correct either way; the blended answers are simply better calibrated. The
+cold-start distribution has not moved through any of this recalibration:
+min 10, median 50, max 100, zero flat pools.
 
 **If the bank grows:** `npm run priors:fetch` is resumable and additive. It
-skips everything already cached and only a definitive 404 is cached as absent,
-so new titles are picked up without refetching. Run it, then `npm run seed`.
-Seeding preserves `realPicks` and `totalPlayers`, so this is safe at any time.
+skips everything already cached and only a definitive 404 is cached as
+absent, so new titles are picked up without refetching. Run it, then
+`npm run seed`. Seeding preserves `realPicks` and `totalPlayers`, so this is
+safe at any time.
 
 ### 8. `DailyChallenge` model is unused
 
