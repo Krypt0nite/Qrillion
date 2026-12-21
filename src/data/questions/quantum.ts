@@ -1,5 +1,5 @@
-import { a, SRC, type QuestionSpec } from './types.js';
-import { q } from './derive.js';
+import { a, SRC, type QuestionSpec } from './types';
+import { q } from './derive';
 
 export const QUANTUM: QuestionSpec[] = [
   q('qm.interpretation', 'quantum', 5,

@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
-import { db } from './db.js';
+import { db } from './db';
 
 /**
  * Authentication.

@@ -7,9 +7,9 @@
  *
  *   npm run data:verify
  */
-import { QUESTION_BANK, SMALL_SET_THRESHOLD } from '../src/data/questions/index.js';
-import { DISCIPLINES } from '../src/data/questions/types.js';
-import { normalize } from '../src/lib/engine/normalize.js';
+import { QUESTION_BANK, SMALL_SET_THRESHOLD } from '../src/data/questions/index';
+import { DISCIPLINES } from '../src/data/questions/types';
+import { normalize } from '../src/lib/engine/normalize';
 
 let redundantAliases = 0;
 const errors: string[] = [];

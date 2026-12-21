@@ -13,10 +13,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { db } from '../src/lib/db.js';
-import { QUESTION_BANK, SMALL_SET_THRESHOLD } from '../src/data/questions/index.js';
-import { normalize } from '../src/lib/engine/normalize.js';
-import { ACHIEVEMENTS } from '../src/lib/progression.js';
+import { db } from '../src/lib/db';
+import { QUESTION_BANK, SMALL_SET_THRESHOLD } from '../src/data/questions/index';
+import { normalize } from '../src/lib/engine/normalize';
+import { ACHIEVEMENTS } from '../src/lib/progression';
 
 const PRIORS_PATH = path.join('src', 'data', 'priors.json');
 /** Weight given to the pageview signal when blending. 0 = ignore it entirely. */

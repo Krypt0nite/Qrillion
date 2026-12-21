@@ -30,7 +30,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { QUESTION_BANK } from '../src/data/questions/index.js';
+import { QUESTION_BANK } from '../src/data/questions/index';
 
 const OUT = path.join('src', 'data', 'priors.json');
 const UA = process.env.WIKIMEDIA_USER_AGENT ?? 'qrillion-dataset-builder/0.1';

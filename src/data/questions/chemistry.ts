@@ -1,5 +1,5 @@
-import { a, SRC, type QuestionSpec } from './types.js';
-import { elementAnswers, reactionAnswers, q } from './derive.js';
+import { a, SRC, type QuestionSpec } from './types';
+import { elementAnswers, reactionAnswers, q } from './derive';
 
 /**
  * Chemistry prompts.

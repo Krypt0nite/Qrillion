@@ -1,13 +1,13 @@
-import { db } from './db.js';
-import { normalize } from './engine/normalize.js';
-import { matchAnswer, toPublic, type MatchCandidate, type PublicMatchResult } from './engine/match.js';
+import { db } from './db';
+import { normalize } from './engine/normalize';
+import { matchAnswer, toPublic, type MatchCandidate, type PublicMatchResult } from './engine/match';
 import {
   scoreAnswer, alternativesForReveal, SCORING, ROUNDS_PER_GAME,
   type AnswerStat, type ScoreSnapshot,
-} from './engine/scoring.js';
-import { dayKey, dailyRun, buildRun, disciplineRun, expertRun, randomSeed, seedFrom } from './daily.js';
-import { levelFor, xpForGame, nextStreak, earnedAchievements, type RoundFact } from './progression.js';
-import type { Discipline } from '../data/questions/types.js';
+} from './engine/scoring';
+import { dayKey, dailyRun, buildRun, disciplineRun, expertRun, randomSeed, seedFrom } from './daily';
+import { levelFor, xpForGame, nextStreak, earnedAchievements, type RoundFact } from './progression';
+import type { Discipline } from '../data/questions/types';
 
 /**
  * The game service: all authority over timing, validation and scoring lives
@@ -577,6 +577,8 @@ export interface GameSummary {
     index: number;
     discipline: string;
     prompt: string;
+    /** pending | active | answered | expired — lets a client resume a run. */
+    status: string;
     answered: boolean;
     yourAnswer: string | null;
     canonical: string | null;
@@ -604,6 +606,7 @@ export async function gameSummary(userId: string, gameId: string): Promise<GameS
       index: r.index,
       discipline: r.question.discipline,
       prompt: r.question.prompt,
+      status: r.status,
       answered: r.status === 'answered',
       yourAnswer: r.rawInput,
       canonical,

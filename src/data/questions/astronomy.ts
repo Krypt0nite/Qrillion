@@ -1,5 +1,5 @@
-import { a, SRC, type QuestionSpec } from './types.js';
-import { q } from './derive.js';
+import { a, SRC, type QuestionSpec } from './types';
+import { q } from './derive';
 
 export const ASTRONOMY: QuestionSpec[] = [
   q('astro.compact-object', 'astronomy', 3,

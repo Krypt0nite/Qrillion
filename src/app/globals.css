@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/*
+ * QRILLION design system.
+ *
+ * One identity across every surface: deep space black, midnight navy, a
+ * single violet accent with cyan as its cooler partner. Everything else is
+ * restraint — thin rules, generous space, type that behaves like a journal
+ * rather than a game HUD.
+ *
+ * Rules that keep it from drifting into neon soup:
+ *   - Exactly two accents. Discipline colours are used as 1px edges and small
+ *     glyph tints only, never as fills behind text.
+ *   - Surfaces are near-black with a 1px light border at 6-10% alpha. No
+ *     drop shadows on flat panels; glow only where something is live.
+ *   - Animation is slow (300-900ms) and never blocks input.
+ */
+
+@theme {
+  --color-void: #04050a;
+  --color-abyss: #070a14;
+  --color-navy: #0b1020;
+  --color-navy-2: #111831;
+  --color-rule: #1d2742;
+
+  --color-violet: #7c5cff;
+  --color-violet-soft: #a08cff;
+  --color-violet-deep: #4c35b8;
+  --color-cyan: #38bdf8;
+  --color-cyan-soft: #7dd3fc;
+
+  --color-ink: #eef2ff;
+  --color-ink-2: #aab4d4;
+  --color-ink-3: #6b769b;
+
+  --color-good: #34d399;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+/* ------------------------------------------------------------------ base */
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/*
+ * The room the whole app sits in: two very wide, very dim radial washes plus
+ * a 1px grid that fades out towards the bottom. Painted with pseudo-elements
+ * on <body> so no page has to remember to include it.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1100px 700px at 12% -10%, rgba(124, 92, 255, 0.16), transparent 62%),
+    radial-gradient(900px 620px at 92% 4%, rgba(56, 189, 248, 0.1), transparent 60%),
+    radial-gradient(1200px 900px at 50% 110%, rgba(76, 53, 184, 0.14), transparent 65%),
+    var(--color-void);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(124, 155, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 155, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 78%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 78%);
+}
+
+::selection {
+  background: rgba(124, 92, 255, 0.35);
+  color: #fff;
+}
+
+/* Focus is always visible. An accessibility floor, not a style choice. */
+:focus-visible {
+  outline: 2px solid var(--color-violet-soft);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------- utilities */
+
+@utility panel {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 24, 49, 0.72) 0%,
+    rgba(11, 16, 32, 0.68) 100%
+  );
+  border: 1px solid rgba(124, 155, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility panel-lit {
+  border-color: rgba(124, 92, 255, 0.38);
+  box-shadow:
+    0 0 0 1px rgba(124, 92, 255, 0.08),
+    0 18px 60px -24px rgba(124, 92, 255, 0.5);
+}
+
+@utility rule {
+  border-top: 1px solid var(--color-rule);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+@utility numeral {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------ animations */
+
+@keyframes qr-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -64px, 0); }
+}
+
+@keyframes qr-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+@keyframes qr-sweep {
+  from { transform: translateX(-120%); }
+  to   { transform: translateX(220%); }
+}
+
+@keyframes qr-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.qr-rise {
+  animation: qr-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.qr-pulse {
+  animation: qr-pulse 2.4s ease-in-out infinite;
+}
+
+/*
+ * Respecting reduced motion is not optional: a particle field and a ticking
+ * ring are exactly the kind of thing that makes people ill.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------- scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-rule);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Firefox renders a native inner spin on number inputs we never want. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}

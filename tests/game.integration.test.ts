@@ -167,7 +167,8 @@ describe('submitting answers', () => {
     expect(res.accepted).toBe(true);
     expect(res.reveal).toBeDefined();
     expect(res.reveal!.canonical).toBe(rare.canonical);
-    expect(res.reveal!.description.length).toBeGreaterThan(10);
+    expect(res.reveal!.description).not.toBeNull();
+    expect(res.reveal!.description!.length).toBeGreaterThan(10);
     expect(res.reveal!.points).toBeGreaterThan(0);
     expect(res.reveal!.rarity).toBeGreaterThanOrEqual(0);
     expect(res.reveal!.alternatives.length).toBeGreaterThan(0);

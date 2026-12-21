@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { QUESTION_BANK } from '../data/questions/index.js';
-import type { Discipline, QuestionSpec } from '../data/questions/types.js';
-import { ROUNDS_PER_GAME } from './engine/scoring.js';
+import { QUESTION_BANK } from '../data/questions/index';
+import type { Discipline, QuestionSpec } from '../data/questions/types';
+import { ROUNDS_PER_GAME } from './engine/scoring';
 
 /**
  * Deterministic run construction.

@@ -1,6 +1,6 @@
-import { a, SRC, type QuestionSpec } from './types.js';
-import { particleAnswers, siAnswers, constantAnswers, q } from './derive.js';
-import type { Particle } from '../reference/particles.js';
+import { a, SRC, type QuestionSpec } from './types';
+import { particleAnswers, siAnswers, constantAnswers, q } from './derive';
+import type { Particle } from '../reference/particles';
 
 /** Familiarity priors for particle prompts, by kind and by fame. */
 const famous = new Set(['Electron', 'Photon', 'Proton', 'Neutron', 'Higgs boson', 'Muon', 'Up quark', 'Down quark']);

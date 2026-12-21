@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { db } from './db.js';
-import { currentUser, type SessionUser } from './auth.js';
+import { db } from './db';
+import { currentUser, type SessionUser } from './auth';
 
 /** Shared helpers for every API route: shape, errors, auth, rate limiting. */
 

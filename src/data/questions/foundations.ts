@@ -1,5 +1,5 @@
-import { a, SRC, type QuestionSpec } from './types.js';
-import { q } from './derive.js';
+import { a, SRC, type QuestionSpec } from './types';
+import { q } from './derive';
 
 /**
  * The shallow end: depth tiers 1 to 3, across all six disciplines.

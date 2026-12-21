@@ -1,11 +1,11 @@
-import { CHEMISTRY } from './chemistry.js';
-import { PHYSICS } from './physics.js';
-import { QUANTUM } from './quantum.js';
-import { MATHEMATICS } from './mathematics.js';
-import { ASTRONOMY } from './astronomy.js';
-import { CURIOSITIES } from './curiosities.js';
-import { FOUNDATIONS } from './foundations.js';
-import type { Discipline, QuestionSpec } from './types.js';
+import { CHEMISTRY } from './chemistry';
+import { PHYSICS } from './physics';
+import { QUANTUM } from './quantum';
+import { MATHEMATICS } from './mathematics';
+import { ASTRONOMY } from './astronomy';
+import { CURIOSITIES } from './curiosities';
+import { FOUNDATIONS } from './foundations';
+import type { Discipline, QuestionSpec } from './types';
 
 export const QUESTION_BANK: QuestionSpec[] = [
   ...CHEMISTRY, ...PHYSICS, ...QUANTUM,
@@ -24,4 +24,4 @@ export function byDifficulty(min: number, max: number): QuestionSpec[] {
 /** Pools below this are flagged `isSmallSet` and get a damped rarity curve. */
 export const SMALL_SET_THRESHOLD = 20;
 
-export * from './types.js';
+export * from './types';

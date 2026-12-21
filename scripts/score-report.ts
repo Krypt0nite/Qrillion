@@ -5,8 +5,8 @@
  *
  *   npx tsx scripts/score-report.ts [questionId]
  */
-import { QUESTION_BANK } from '../src/data/questions/index.js';
-import { scoreAnswer, SCORING, type AnswerStat } from '../src/lib/engine/scoring.js';
+import { QUESTION_BANK } from '../src/data/questions/index';
+import { scoreAnswer, SCORING, type AnswerStat } from '../src/lib/engine/scoring';
 
 function poolOf(qid: string): AnswerStat[] {
   const qn = QUESTION_BANK.find((x) => x.id === qid)!;

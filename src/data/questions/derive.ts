@@ -1,12 +1,12 @@
 import {
   ELEMENTS, ELEMENT_ALIASES, familiarity,
   type ChemElement,
-} from '../reference/elements.js';
-import { PARTICLES, type Particle } from '../reference/particles.js';
-import { REACTIONS, type NamedReaction } from '../reference/reactions.js';
-import { SI_BASE, SI_DERIVED, CONSTANTS } from '../reference/si.js';
-import type { AnswerSpec, QuestionSpec, Discipline, SourceRef } from './types.js';
-import { SRC } from './types.js';
+} from '../reference/elements';
+import { PARTICLES, type Particle } from '../reference/particles';
+import { REACTIONS, type NamedReaction } from '../reference/reactions';
+import { SI_BASE, SI_DERIVED, CONSTANTS } from '../reference/si';
+import type { AnswerSpec, QuestionSpec, Discipline, SourceRef } from './types';
+import { SRC } from './types';
 
 /**
  * Builders that turn a verified reference table into a question's answer pool.
