@@ -74,6 +74,7 @@ Never commit `.env`. It is in `.gitignore`.
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint, flat config |
 | `npm test` | Full suite — 219 tests |
+| `npm run data:index` | Regenerate [`QUESTION_BANK.md`](QUESTION_BANK.md), the topic-and-concept catalogue |
 | `npm run db:push` | Apply the schema |
 | `npm run seed` | Load the bank. Idempotent, and **preserves live submission counts** |
 | `npm run data:verify` | The dataset gate: pool integrity, collisions, sources, coverage |
