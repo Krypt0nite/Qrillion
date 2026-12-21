@@ -84,6 +84,8 @@ export const SRC = {
   mathworld: { label: 'Wolfram MathWorld', url: 'https://mathworld.wolfram.com/' },
   clay: { label: 'Clay Mathematics Institute — Millennium Problems', url: 'https://www.claymath.org/millennium-problems/' },
   kurti: { label: 'Kurti & Czako, Strategic Applications of Named Reactions', url: 'https://www.sciencedirect.com/book/9780124297852/' },
+  jplsat: { label: 'NASA JPL Solar System Dynamics — Planetary Satellite Discovery Circumstances', url: 'https://ssd.jpl.nasa.gov/sats/discovery.html' },
+  iauwgsn: { label: 'IAU Working Group on Star Names — Catalog of Star Names', url: 'https://exopla.net/star-names/' },
 } as const satisfies Record<string, SourceRef>;
 
 /** Build an AnswerSpec compactly. */
