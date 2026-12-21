@@ -106,15 +106,21 @@ bugs would not be caught by CI.
 The responsive layout has been authored against standard breakpoints and
 reviewed in markup, not observed in a rendering engine.
 
-### 10. No accessibility audit
+### 10. No screen-reader or automated accessibility audit
 
 Structural work is in place: a skip link, visible focus outlines everywhere,
 `prefers-reduced-motion` honoured, ARIA on meters and the round timer, the
 timer announced coarsely rather than ten times a second, `aria-pressed` on
 toggles, and `aria-current` on the active nav item.
 
-None of it has been checked with a screen reader or an automated audit tool.
-Colour contrast has been designed for but not measured.
+**Colour contrast is now measured**, not merely intended: `npm run
+a11y:contrast` checks 22 real pairings against the WCAG 2.1 AA floors and
+passes. It caught a genuine failure on first run — `--color-ink-3`, which
+carries every hint and eyebrow in the interface, read 4.13:1 on a panel
+against a 4.5:1 requirement, and was lightened to `#727da2`.
+
+Still outstanding: nothing has been driven with a screen reader, and no
+automated tool (axe, Lighthouse) has been run against a live page.
 
 ### 11. No load testing
 

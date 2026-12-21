@@ -31,7 +31,10 @@
 
   --color-ink: #eef2ff;
   --color-ink-2: #aab4d4;
-  --color-ink-3: #6b769b;
+  /* Lightened from #6b769b after measuring: the old value read 4.13:1 on a
+     panel, below the 4.5:1 WCAG AA floor, and it carries every hint and
+     eyebrow in the interface. Verified by scripts/check-contrast.ts. */
+  --color-ink-3: #727da2;
 
   --color-good: #34d399;
   --color-warn: #fbbf24;

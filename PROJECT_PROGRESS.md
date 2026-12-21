@@ -395,10 +395,21 @@ Done: typecheck, lint, production build, full test suite (219 tests), the
 HTTP gate, the dataset gate, and the scoring distribution report — all
 passing, all listed above with their output.
 
-Not yet done: a responsive sweep at real breakpoints in a browser, an
-accessibility audit beyond the structural work already in place (skip link,
-focus-visible outlines, reduced-motion support, ARIA on meters and the
-timer), and any load testing.
+**Colour contrast: measured and passing.** `npm run a11y:contrast` evaluates
+22 pairings that actually occur in the interface — including translucent
+panels composited over the page background, rather than the raw tokens —
+against the WCAG 2.1 AA floors of 4.5:1 for text and 3:1 for large text and
+non-text UI.
+
+It failed on its first run, which is the point of writing it:
+`--color-ink-3` read **4.13:1 on a panel** against a 4.5:1 requirement, and
+that token carries every hint, eyebrow and caption in the product. It was
+lightened by the smallest step that clears the bar, `#6b769b` to `#727da2`.
+The audit now reports 22 pass, 0 fail.
+
+Not yet done: a responsive sweep at real breakpoints in a browser, a
+screen-reader pass, an automated audit (axe, Lighthouse) against a live
+page, and any load testing.
 
 ---
 

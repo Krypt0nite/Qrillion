@@ -16,7 +16,8 @@
     "db:studio": "prisma studio",
     "seed": "tsx scripts/seed.ts",
     "priors:fetch": "tsx scripts/fetch-priors.ts",
-    "data:verify": "tsx scripts/verify-dataset.ts"
+    "data:verify": "tsx scripts/verify-dataset.ts",
+    "a11y:contrast": "tsx scripts/check-contrast.ts"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",

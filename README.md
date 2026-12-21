@@ -75,6 +75,7 @@ Never commit `.env`. It is in `.gitignore`.
 | `npm run db:push` | Apply the schema |
 | `npm run seed` | Load the bank. Idempotent, and **preserves live submission counts** |
 | `npm run data:verify` | The dataset gate: pool integrity, collisions, sources, coverage |
+| `npm run a11y:contrast` | WCAG AA contrast audit of the palette, 22 real pairings |
 | `npm run priors:fetch` | Refresh familiarity priors from Wikimedia. Resumable |
 
 ### The end-to-end gate
