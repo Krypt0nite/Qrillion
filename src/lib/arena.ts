@@ -34,6 +34,16 @@ import type { Discipline } from '../data/questions/types';
 
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no I, L, O, 0, 1
 const LOBBY_TTL_MS = 2 * 60 * 60 * 1000;
+/**
+ * How far past its deadline a running match may sit before it is written off.
+ *
+ * Because the match is advanced by whoever polls it, a room everybody walked
+ * away from has nothing left to move it on and would otherwise stay
+ * `running` for ever. Ten minutes is comfortably longer than any real round
+ * plus a reconnect, and short enough that the table does not fill with
+ * ghosts.
+ */
+const STALE_RUNNING_MS = 10 * 60 * 1000;
 export const MAX_PLAYERS = 8;
 
 function newCode(): string {
@@ -46,6 +56,26 @@ function newCode(): string {
 function parseJson<T>(s: string | null | undefined, fallback: T): T {
   if (!s) return fallback;
   try { return JSON.parse(s) as T; } catch { return fallback; }
+}
+
+/**
+ * Write off rooms nobody is polling any more.
+ *
+ * Cheap, idempotent and opportunistic: it runs on the paths a player is
+ * already waiting on a round trip for, which is why no cron job is needed.
+ */
+export async function sweepAbandoned(): Promise<number> {
+  const cutoff = new Date(Date.now() - STALE_RUNNING_MS);
+  const [running, lobbies] = await Promise.all([
+    db.match.updateMany({
+      where: { status: 'running', roundEndsAt: { lt: cutoff } },
+      data: { status: 'abandoned', roundEndsAt: null },
+    }),
+    db.match.deleteMany({
+      where: { status: 'lobby', createdAt: { lt: new Date(Date.now() - LOBBY_TTL_MS) } },
+    }),
+  ]);
+  return running.count + lobbies.count;
 }
 
 interface RoundResult {
@@ -71,15 +101,10 @@ interface MatchQuestion {
 export async function createMatch(
   userId: string, topic?: Discipline, roundCount = 7,
 ): Promise<{ matchId: string; code: string }> {
-  // Clear this player's abandoned lobbies first, so the list does not fill
-  // with rooms nobody is in.
-  await db.match.deleteMany({
-    where: {
-      hostUserId: userId,
-      status: 'lobby',
-      createdAt: { lt: new Date(Date.now() - LOBBY_TTL_MS) },
-    },
-  });
+  // Opening a room is a natural moment to tidy: the player is already
+  // waiting on a round trip, and the lobby list they are about to see is
+  // exactly what the sweep keeps honest.
+  await sweepAbandoned();
 
   const seed = randomSeed();
   const questions = (topic ? disciplineRun(topic, seed) : buildRun(seed))
@@ -362,6 +387,7 @@ export async function submitArenaAnswer(
   if (!m) throw new Error('match not found');
   if (m.status !== 'running' || !m.roundEndsAt) throw new Error('no round is running');
 
+
   const me = m.players.find((p) => p.userId === userId);
   if (!me) throw new Error('you are not in this match');
 
@@ -472,6 +498,8 @@ export interface OpenLobby {
 
 /** Lobbies anyone may join. Only rooms still waiting, and never full ones. */
 export async function openLobbies(limit = 12): Promise<OpenLobby[]> {
+  await sweepAbandoned();
+
   const rows = await db.match.findMany({
     where: { status: 'lobby', createdAt: { gt: new Date(Date.now() - LOBBY_TTL_MS) } },
     include: { players: { include: { user: { select: { displayName: true } } } } },

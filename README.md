@@ -71,7 +71,7 @@ Never commit `.env`. It is in `.gitignore`.
 | `npm run build` / `npm start` | Production build and server |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint, flat config |
-| `npm test` | Full suite — 217 tests |
+| `npm test` | Full suite — 219 tests |
 | `npm run db:push` | Apply the schema |
 | `npm run seed` | Load the bank. Idempotent, and **preserves live submission counts** |
 | `npm run data:verify` | The dataset gate: pool integrity, collisions, sources, coverage |
@@ -159,7 +159,7 @@ src/lib/arena.ts          multiplayer: one clock per room, server-advanced
 src/app/api/              20 route handlers
 src/app/                  16 screens
 scripts/                  seed · verify-dataset · score-report · priors · e2e
-tests/                    217 tests
+tests/                    219 tests
 ```
 
 ---

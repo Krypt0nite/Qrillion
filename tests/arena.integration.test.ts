@@ -3,7 +3,7 @@ import { db } from '../src/lib/db';
 import { hashPassword } from '../src/lib/auth';
 import {
   createMatch, joinMatch, setReady, startMatch, matchState,
-  submitArenaAnswer, leaveMatch, openLobbies, MAX_PLAYERS,
+  submitArenaAnswer, leaveMatch, openLobbies, sweepAbandoned, MAX_PLAYERS,
 } from '../src/lib/arena';
 import { SCORING } from '../src/lib/engine/scoring';
 
@@ -375,5 +375,41 @@ describe('arena: leaving and listing', () => {
 
     const afterStart = await openLobbies(50);
     expect(afterStart.some((l) => l.code === code)).toBe(false);
+  });
+});
+
+describe('arena: abandoned rooms', () => {
+  it('writes off a running match nobody has polled for ten minutes', async () => {
+    const { matchId, code } = await createMatch(alice);
+    await joinMatch(bob, code);
+    await setReady(bob, matchId, true);
+    await startMatch(alice, matchId);
+
+    // Everybody closed their tab eleven minutes ago.
+    await db.match.update({
+      where: { id: matchId },
+      data: { roundEndsAt: new Date(Date.now() - 11 * 60 * 1000) },
+    });
+
+    const swept = await sweepAbandoned();
+    expect(swept).toBeGreaterThan(0);
+
+    const after = await db.match.findUnique({ where: { id: matchId } });
+    expect(after!.status).toBe('abandoned');
+
+    // And it refuses to take any more answers.
+    await expect(submitArenaAnswer(alice, matchId, 'anything'))
+      .rejects.toThrow('no round is running');
+  });
+
+  it('leaves a healthy running match alone', async () => {
+    const { matchId, code } = await createMatch(alice);
+    await joinMatch(bob, code);
+    await setReady(bob, matchId, true);
+    await startMatch(alice, matchId);
+
+    await sweepAbandoned();
+    const after = await db.match.findUnique({ where: { id: matchId } });
+    expect(after!.status).toBe('running');
   });
 });

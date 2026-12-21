@@ -369,13 +369,15 @@ push and degrades instead of disconnecting.
 
 **Ran:** `npx vitest run tests/arena.integration.test.ts`
 
-**Result:** 26 tests passing. They cover room creation and the
+**Result:** 28 tests passing. They cover room creation and the
 look-alike-free code alphabet, idempotent joining, the eight-player cap,
 host-only start, the two-player minimum, identical question and deadline for
 every player, answer-pool leakage, one scoring answer per player per round, a
 wrong answer costing nothing, another player's answer staying hidden while
 the round is live and appearing once it closes, late answers, clock-driven
-advancement, concurrent polls, completion, and host handover.
+advancement, concurrent polls, completion, host handover, and the sweep
+that writes off rooms everybody walked away from while leaving healthy ones
+alone.
 
 **Issue found and fixed — a real design flaw, caught by a failing test.** An
 answer typed in the final moment of a round arrived after the room had moved
@@ -389,7 +391,7 @@ quietly re-aimed.
 
 ## Phase 9 — Quality assurance · PARTIAL
 
-Done: typecheck, lint, production build, full test suite (217 tests), the
+Done: typecheck, lint, production build, full test suite (219 tests), the
 HTTP gate, the dataset gate, and the scoring distribution report — all
 passing, all listed above with their output.
 

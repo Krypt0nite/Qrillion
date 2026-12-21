@@ -48,7 +48,7 @@ implements what happens to live sessions when it changes.
 
 ## Functional gaps
 
-### 5. Multiplayer Arena polls rather than pushes, and abandoned rooms linger
+### 5. Multiplayer Arena polls rather than pushes
 
 The Arena is built and tested, but its transport is a 1.5-second poll of
 `/api/arena/state`, not a WebSocket. At a one-minute round this is
@@ -56,11 +56,11 @@ indistinguishable from a push and it degrades rather than disconnecting — but
 it is one request per player per 1.5 seconds, and the poll is also what
 advances the match.
 
-The consequence: if every player in a running match closes their tab, the row
-stays `running` for ever, because nothing is left to poll it. Lobbies expire
-after two hours and are cleared when their host opens another; running
-matches are not swept at all. A periodic job marking stale running matches
-`abandoned` would settle it.
+Rooms everybody walked away from are swept: `sweepAbandoned()` writes off a
+running match ten minutes past its deadline and deletes lobbies older than
+two hours. It runs opportunistically, on the paths a player is already
+waiting on a round trip for, so there is still no cron job — which does mean
+a dead room lingers until *somebody* opens the Arena.
 
 ### 6. Tier 7 is still the thinnest band
 
