@@ -10,8 +10,10 @@ is worth. Everyone can say *diamond*. Almost nobody says *cyclocarbon*.
 
 - **Six fields:** chemistry, physics, quantum mechanics, mathematics,
   astronomy & cosmology, scientific curiosities.
-- **134 questions, 2,708 accepted answers**, each with a one-or-two-sentence
-  explanation and a citable source.
+- **166 questions, 3,396 accepted answers**, each with a one-or-two-sentence
+  explanation and a citable source. Mean pool: 20.5 answers a question, and
+  the depth tiers are level — 18/21/26/25/26/25/25 from tier 1 to tier 7 —
+  so no round of the daily run repeats sooner than any other.
 - Depth runs from “name a state of matter” to “name an exact solution of
   Einstein’s field equations” — written in the register of a JEE Advanced or
   graduate qualifier paper, but always as a one-liner.
@@ -177,7 +179,10 @@ Multiplayer Arena, the test suite and the production build.
 PostgreSQL instance has ever been connected to, there is no backup story or
 monitoring.
 
-Read [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) before deploying anything.
+Read [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) before deploying anything, and
+[`DEPLOYMENT.md`](DEPLOYMENT.md) for the procedure the code is written to
+support — which marks, step by step, what has actually been verified and
+what is still blocked for want of a PostgreSQL server.
 [`PROJECT_PROGRESS.md`](PROJECT_PROGRESS.md) records every phase with the
 commands that were run and what they actually said.
 [`ARCHITECTURE.md`](ARCHITECTURE.md) explains why the system is shaped the
