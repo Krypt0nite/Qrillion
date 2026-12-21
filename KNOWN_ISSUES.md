@@ -58,21 +58,21 @@ Fair multiplayer needs server-authoritative timing and synchronisation that
 has not been built. A version where one player's latency changes their score
 would be worse than no version.
 
-### 6. Tier 7 has only 7 questions
+### 6. Tier 7 is still the thinnest band
 
-The thinnest band in the bank. It satisfies the daily builder — which needs
-exactly one tier-7 question per run — but a player doing many Expert runs
-will see repeats quickly.
+14 questions at maximum depth, against 21–23 in each of tiers 4, 5 and 6.
+Comfortable for daily play, which needs exactly one tier-7 question per run,
+but a player doing many Expert runs will see repeats sooner than elsewhere.
 
-**Workaround:** none needed for daily play. Expanding this band is the single
-highest-value content task remaining.
+**Workaround:** none needed for daily play. More depth is the highest-value
+content task remaining.
 
 ### 7. Pageview priors are only partially fetched
 
-`src/data/priors.json` holds 325 of 1509 article titles (318 resolved, 7
-genuinely absent, zero rate-limit failures). Wikimedia was throttling heavily
-during the fetch — roughly 4.6 seconds per article once backoff engaged — and
-the run was cut short by its time budget.
+`src/data/priors.json` is being filled incrementally and currently covers
+roughly 600 of about 1,800 article titles — and the bank has since grown, so
+the denominator moved. Wikimedia throttles heavily, around 4.6 seconds per
+article once backoff engages, so a full pass takes hours.
 
 **Impact is small and bounded:** every answer has a curated prior, and the
 seeder records `priorSource` as `curated` or `blended` per answer. Scoring is

@@ -87,20 +87,20 @@ tier and discipline coverage.
 **Result:**
 
 ```
-102 questions   2037 answers   mean pool 20.0
+123 questions   2476 answers   mean pool 20.1
 
-chemistry    34 q /  685 a        tier 1  10 q
-physics      27 q /  394 a        tier 2  13 q
-quantum      10 q /  179 a        tier 3  19 q
-mathematics  11 q /  263 a        tier 4  18 q
-astronomy    11 q /  236 a        tier 5  18 q
-curiosities   9 q /  280 a        tier 6  17 q
-                                  tier 7   7 q
+chemistry    39 q /  791 a        tier 1  10 q
+physics      31 q /  475 a        tier 2  13 q
+quantum      13 q /  242 a        tier 3  19 q
+mathematics  14 q /  328 a        tier 4  21 q
+astronomy    14 q /  296 a        tier 5  23 q
+curiosities  12 q /  344 a        tier 6  23 q
+                                  tier 7  14 q
 
 small pools (<20, damped rarity): 55
-aliases already folded by the normalizer (no-ops): 168
-traps flagged: 282
-answers carrying a wiki handle: 2037/2037
+aliases already folded by the normalizer (no-ops): 216
+traps flagged: 366
+answers carrying a wiki handle: 2476/2476
 
 PASS — no errors.
 ```
@@ -119,9 +119,13 @@ PASS — no errors.
    fault.
 4. After adding `foundations.ts`: six descriptions too short. All expanded.
 
-**Outstanding:** tier 7 holds only 7 questions, the thinnest band in the bank.
-It satisfies the daily builder but leaves little variety at maximum depth.
-Recorded in `KNOWN_ISSUES.md`.
+5. A later expansion (`examhall.ts` and `examhall-b.ts`, 21 questions written
+   in the register of a JEE Advanced or graduate qualifier paper) collided
+   with three existing prompts. Rather than keep two near-identical
+   questions, the richer pool was kept **under the established question id**
+   in each case, so no stored round could lose the question it points at.
+
+**Outstanding:** none. Tier 7 went from 7 questions to 14 in that expansion.
 
 ---
 
@@ -178,8 +182,8 @@ first 40 seconds**, then a linear taper to a 60% floor.
 `npx tsx scripts/score-report.ts`.
 
 **Result:** 44 scoring tests passing. Cold-start distribution across the
-whole bank: min 10, p10 15, p25 29, median 51, p75 79, p90 96, max 100,
-mean 54.2 — and **zero flat pools** (none with under 15 points of spread).
+whole bank: min 10, p10 15, p25 28, median 51, p75 76, p90 95, max 100,
+mean 52.5 — and **zero flat pools** (none with under 15 points of spread).
 
 Worked example from the real engine, `chem.allotrope-carbon`:
 
@@ -219,7 +223,7 @@ aliases and symbols, typo suggest-then-confirm, duplicate submissions,
 trap-versus-rare scoring, server-authoritative expiry, a complete seven-round
 run, XP award, and score stability under a simulated 500-player surge.
 
-Seed: 102 questions created, 2037 answers upserted, 16 achievements, and
+Seed: 123 questions, 2476 answers upserted, 16 achievements, and
 "live submission counts preserved across reseed" — reseeding never destroys
 real player data.
 

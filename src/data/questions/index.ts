@@ -5,12 +5,15 @@ import { MATHEMATICS } from './mathematics';
 import { ASTRONOMY } from './astronomy';
 import { CURIOSITIES } from './curiosities';
 import { FOUNDATIONS } from './foundations';
+import { EXAM_HALL } from './examhall';
+import { EXAM_HALL_B } from './examhall-b';
 import type { Discipline, QuestionSpec } from './types';
 
 export const QUESTION_BANK: QuestionSpec[] = [
   ...CHEMISTRY, ...PHYSICS, ...QUANTUM,
   ...MATHEMATICS, ...ASTRONOMY, ...CURIOSITIES,
   ...FOUNDATIONS,
+  ...EXAM_HALL, ...EXAM_HALL_B,
 ];
 
 export function byDiscipline(d: Discipline): QuestionSpec[] {

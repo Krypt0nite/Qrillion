@@ -2,26 +2,6 @@ import { a, SRC, type QuestionSpec } from './types';
 import { q } from './derive';
 
 export const QUANTUM: QuestionSpec[] = [
-  q('qm.interpretation', 'quantum', 5,
-    'Name an interpretation of quantum mechanics.',
-    'Named philosophical or physical readings of what the quantum formalism describes.',
-    'The formalism itself: wave mechanics, matrix mechanics and path integrals are formulations, not interpretations.',
-    [
-      a('Copenhagen interpretation', 'Measurement collapses the wavefunction; the formalism predicts outcomes, not reality.', { aliases: ['copenhagen'], prior: 40, trap: true, wiki: 'Copenhagen interpretation' }),
-      a('Many-worlds interpretation', 'Everett\u2019s universal wavefunction: every outcome is realised in a branch.', { aliases: ['many worlds', 'everett interpretation', 'mwi'], prior: 30, trap: true, wiki: 'Many-worlds interpretation' }),
-      a('Pilot wave theory', 'De Broglie-Bohm mechanics: particles have definite positions guided by a wave.', { aliases: ['de broglie bohm', 'bohmian mechanics', 'de broglie bohm theory'], prior: 12, wiki: 'De Broglie-Bohm theory' }),
-      a('Objective collapse theory', 'Collapse is a real physical process, as in the GRW model.', { aliases: ['grw', 'ghirardi rimini weber', 'spontaneous collapse'], prior: 4, wiki: 'Objective-collapse theory' }),
-      a('Relational quantum mechanics', 'Rovelli: states are relative to an observer, with no absolute description.', { aliases: ['rqm', 'relational interpretation'], prior: 3, wiki: 'Relational quantum mechanics' }),
-      a('Quantum Bayesianism', 'QBism: the quantum state is an agent\u2019s personal degree of belief.', { aliases: ['qbism'], prior: 2.5, wiki: 'Quantum Bayesianism' }),
-      a('Consistent histories', 'Griffiths: probabilities assigned to sets of mutually consistent histories.', { aliases: ['decoherent histories'], prior: 2, wiki: 'Consistent histories' }),
-      a('Transactional interpretation', 'Cramer: a handshake between retarded offer and advanced confirmation waves.', { prior: 1.5, wiki: 'Transactional interpretation' }),
-      a('Ensemble interpretation', 'Born and Ballentine: the state describes an ensemble, never a single system.', { aliases: ['statistical interpretation'], prior: 2, wiki: 'Ensemble interpretation' }),
-      a('Von Neumann-Wigner interpretation', 'Consciousness causes collapse. Historically important, now marginal.', { aliases: ['consciousness causes collapse'], prior: 2, wiki: 'Von Neumann-Wigner interpretation' }),
-      a('Modal interpretation', 'Distinguishes the dynamical state from the value state of a system.', { prior: 0.6, wiki: 'Modal interpretation' }),
-      a('Two-state vector formalism', 'Aharonov: quantum systems described by vectors from both past and future.', { aliases: ['tsvf'], prior: 0.5, wiki: 'Two-state vector formalism' }),
-      a('Cosmological interpretation', 'Tegmark\u2019s reading in which Level I and Level III multiverses coincide.', { prior: 0.3, wiki: 'Multiverse' }),
-    ],
-    [SRC.pdg]),
 
   q('qm.foundational-experiment', 'quantum', 5,
     'Name an experiment that demonstrates a quantum mechanical effect.',

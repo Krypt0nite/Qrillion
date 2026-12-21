@@ -10,8 +10,11 @@ is worth. Everyone can say *diamond*. Almost nobody says *cyclocarbon*.
 
 - **Six fields:** chemistry, physics, quantum mechanics, mathematics,
   astronomy & cosmology, scientific curiosities.
-- **102 questions, 2,037 accepted answers**, each with a one-or-two-sentence
+- **123 questions, 2,476 accepted answers**, each with a one-or-two-sentence
   explanation and a citable source.
+- Depth runs from “name a state of matter” to “name an exact solution of
+  Einstein’s field equations” — written in the register of a JEE Advanced or
+  graduate qualifier paper, but always as a one-liner.
 - **Daily Deep Dive:** seven rounds, one per depth tier, the same seven
   prompts for every player in the world that day.
 - **60 seconds a round, the first 40 free of any deduction.** Unlimited
