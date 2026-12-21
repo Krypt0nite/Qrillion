@@ -74,17 +74,17 @@ Mean pool size is 20.5 answers. The shallow tiers were filled without
 shortening their tails: a tier-1 prompt still offers twenty-odd answers
 almost nobody picks, which is what makes an easy prompt worth playing.
 
-### 7. Pageview priors: 248 answers still fall back to a curated prior
+### 7. Pageview priors: 107 answers still fall back to a curated prior
 
 **Resolved as far as Wikimedia allows.** `src/data/priors.json` holds every
-article title the bank referenced at the last fetch: 2,246 resolved to real
-monthly pageview figures and 85 have no Wikipedia article at all. The last
-seed blended **3,148 of 3,396** answers with pageview signal and left 248 on
-their curated prior.
+article title the bank references: 2,380 resolved to real monthly pageview
+figures and 93 have no Wikipedia article at all, so there is nothing left to
+fetch. The last seed blended **3,289 of 3,396** answers with pageview signal
+and left 107 on their curated prior.
 
-Most of that remainder is the newest tier-7 set, whose titles were added
-after the fetch and are picked up by the next run. The rest are answers whose
-wiki handle genuinely has no article. Every such answer still carries a
+That remainder is not a fetch failure. It is answers whose wiki handle
+genuinely has no article, plus a few the seeder declined to blend. Every such
+answer still carries a
 hand-set curated prior, and the seeder records `priorSource` as `curated` or
 `blended` per answer, so the split is inspectable in the database. Scoring is
 correct either way; the blended answers are simply better calibrated. The

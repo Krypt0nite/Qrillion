@@ -474,10 +474,11 @@ Reference Data, the NASA/IPAC Extragalactic Database, the Stanford
 Encyclopedia of Philosophy, and the NASA Astrophysics Data System. One
 candidate URL was rejected on a 404 and replaced rather than guessed at.
 
-**Priors.** The Wikimedia cache grew from 1,509 titles to 2,331 as the bank
-grew; 2,246 resolved and 85 are genuinely absent from Wikipedia. The last
-seed blended 3,148 of 3,396 answers, up from 1,710 of 2,708 before any of
-this.
+**Priors.** The Wikimedia cache grew from 1,509 titles to 2,473 as the bank
+grew, over three resumable passes; 2,380 resolved and 93 are genuinely absent
+from Wikipedia, so nothing is left to fetch. The last seed blended **3,289 of
+3,396** answers, against 1,710 of 2,708 before any of this. 42 live
+submission counts were preserved across that reseed.
 
 **Re-verified after both sets:** dataset gate PASS with 0 errors, `tsc`
 clean, `eslint` clean, **219/219 tests** including the exhaustive matcher
