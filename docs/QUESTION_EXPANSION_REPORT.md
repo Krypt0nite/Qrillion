@@ -203,32 +203,48 @@ of them scores in a narrow band.
 
 ### Seeding
 
-`npm run seed` was **not** run against production as part of this batch. The
-production D1 database still holds the pre-batch bank: 166 questions and 3,396
-answers. The 12 new questions exist in the repository and pass every gate, but
-they are **not live**. Section 7 says why.
+Batch A **was** seeded to production, on explicit approval, after the gates
+above passed.
+
+| step | result |
+|---|---|
+| Backup taken first | `backups/qrillion-prod-pre-batchA.sql`, 2,085,467 bytes, sha256 `d7871eac52a4e931…329ace023` |
+| `npm run cf:seed:remote` | 11/11 chunks applied to the `qrillion` remote D1 |
+| Production content after | **178 questions, 3,658 answers**, 12 with `exp.` ids |
+| Live counters after | `SUM(realPicks)` 0, `SUM(totalPlayers)` 0 — unchanged |
+| Redeploy | Version `696f380d-2292-4f28-8b9c-a2137e4c2d6f`, startup 495 ms |
+| Production smoke gate | **83 passed, 0 failed** |
+
+The order was deliberate: D1 was seeded **before** the Worker was rebuilt.
+`src/lib/daily.ts` selects the day's seven questions from the in-code bank, so a
+Worker shipped ahead of the seed could have chosen an `exp.` id that the database
+did not yet hold, and broken a round. Seeding first makes that impossible.
+
+The seed is an upsert that excludes `realPicks` and `QuestionStat.totalPlayers`
+from its `ON CONFLICT DO UPDATE` set, so those columns are written on first
+insert and never overwritten. The before-and-after figures above are the
+evidence, not the intention.
+
+Residue from the smoke run (5 test users, 2 games, 14 rounds, 7 rate-limit rows
+and 7 synthetic `realPicks`) was removed afterwards with
+`.wrangler/cleanup/post-smoke.sql`. Final verified state: 0 users, 0 games, 0
+rounds, 0 rate-limit rows, 178 questions, 3,658 answers, 0 picks.
 
 ---
 
 ## 7. What is not done
 
-1. **Batch A is not deployed.** Seeding the new questions to production means a
-   re-seed of `Question` and `Answer`, which must preserve `realPicks` and
-   `QuestionStat.totalPlayers`. The seed script is written to do exactly that —
-   those columns are written on first insert only — but it has not been run
-   remotely for this batch, and shipping content is a separate decision from
-   writing it.
-2. **178 of 1,100.** Reaching the MVP target needs roughly 77 more batches of
+1. **178 of 1,100.** Reaching the MVP target needs roughly 77 more batches of
    this size. Each question here took real source checking; the rate is the
    honest constraint, not the tooling.
-3. **Astronomy is untouched by this batch** and remains the thinnest discipline
+2. **Astronomy is untouched by this batch** and remains the thinnest discipline
    at 20 questions. Five of the verified sources were added for it.
-4. **The 178 remaining drafts** are neither reviewed nor imported.
-5. **The five duplicate pairs** of section 4 are logged, not fixed.
-6. **No multi-year rotation scheduler.** With 178 questions and 7 per day, the
+3. **The 178 remaining drafts** are neither reviewed nor imported.
+4. **The five duplicate pairs** of section 4 are logged, not fixed.
+5. **No multi-year rotation scheduler.** With 178 questions and 7 per day, the
    daily selection draws from a pool that cannot support 1,096 distinct days
    without repetition, and no claim of three years is made anywhere.
-7. **No synthetic-scale benchmarks** at 1,100 / 4,000 / 8,000 questions.
+6. **No synthetic-scale benchmarks** at 1,100 / 4,000 / 8,000 questions.
 
 ---
 
