@@ -19,6 +19,8 @@ is worth. Everyone can say *diamond*. Almost nobody says *cyclocarbon*.
   prompts for every player in the world that day.
 - **60 seconds a round, the first 40 free of any deduction.** Unlimited
   attempts. A wrong answer never subtracts points.
+- **Multiplayer Arena:** up to eight players, one shared clock per round, so
+  nobody's connection can lengthen a round for them.
 
 ---
 
@@ -69,7 +71,7 @@ Never commit `.env`. It is in `.gitignore`.
 | `npm run build` / `npm start` | Production build and server |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint, flat config |
-| `npm test` | Full suite — 191 tests |
+| `npm test` | Full suite — 217 tests |
 | `npm run db:push` | Apply the schema |
 | `npm run seed` | Load the bank. Idempotent, and **preserves live submission counts** |
 | `npm run data:verify` | The dataset gate: pool integrity, collisions, sources, coverage |
@@ -153,10 +155,11 @@ src/data/reference/       elements, particles, SI units, named reactions
 src/data/questions/       the question bank, derived from the reference data
 src/lib/engine/           normalize · match · scoring
 src/lib/                  auth · daily · game · progression · api
-src/app/api/              12 route handlers
-src/app/                  14 screens
+src/lib/arena.ts          multiplayer: one clock per room, server-advanced
+src/app/api/              20 route handlers
+src/app/                  16 screens
 scripts/                  seed · verify-dataset · score-report · priors · e2e
-tests/                    191 tests
+tests/                    217 tests
 ```
 
 ---
@@ -166,12 +169,12 @@ tests/                    191 tests
 Working and verified end to end: registration and sign-in, the Daily Deep
 Dive, all seven rounds, the countdown, unlimited retries, alias and symbol
 recognition, collision safety, rarity scoring, score accumulation, results,
-both leaderboards, deterministic daily challenges, score sharing, the test
-suite and the production build.
+both leaderboards, deterministic daily challenges, score sharing, the
+Multiplayer Arena, the test suite and the production build.
 
 **This is not claimed to be production ready.** Nothing has been deployed, no
 PostgreSQL instance has ever been connected to, there is no backup story or
-monitoring, and Multiplayer Arena does not exist.
+monitoring.
 
 Read [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) before deploying anything.
 [`PROJECT_PROGRESS.md`](PROJECT_PROGRESS.md) records every phase with the

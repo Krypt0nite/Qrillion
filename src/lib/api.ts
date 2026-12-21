@@ -21,6 +21,12 @@ export function serverError(e: unknown) {
     'game not found', 'round not found', 'game is already complete',
     'finish the previous round first', 'round has not been served',
     'round has not expired yet', 'could not build a run',
+    // Arena
+    'match not found', 'no match with that code', 'that match is full',
+    'that match has already started', 'that match has already finished',
+    'you are not in this match', 'only the host can start the match',
+    'a match needs at least two players', 'no round is running',
+    'could not create a match',
   ];
   if (safe.includes(message)) return fail(message, 409);
   console.error('[qrillion]', e);

@@ -337,23 +337,61 @@ verified over HTTP, but no automated check drives a real browser. Recorded in
 
 ---
 
-## Phase 8 — Multiplayer and secondary modes · IN PROGRESS
+## Phase 8 — Multiplayer and secondary modes · PASS
 
 Discipline Wars, Endless Exploration and Expert Mode are implemented and
 reachable: the run builders exist in `src/lib/daily.ts`, `POST /api/game/start`
 accepts all four modes, and `/play` offers them. They are covered by the unit
 suite and by the integration tests, which use `endless` throughout.
 
-Multiplayer Arena is **not built**. The `Match` and `MatchPlayer` models exist
-in the schema and are unused. Nothing in the UI offers it.
+**Multiplayer Arena is built.** `src/lib/arena.ts`, eight API routes, a lobby
+browser at `/arena` and a room at `/arena/[code]`.
+
+The fairness problem, stated plainly: every player must get the same amount
+of time on the same question, and nobody's network may change anyone's
+score. How that is achieved:
+
+- **One deadline per round for the whole room.** `roundEndsAt` is a single
+  database row every player reads. A slow connection costs you your own
+  seconds and cannot lengthen the round for you.
+- **The clock advances the match, not a client.** Any poll arriving after
+  the deadline moves the room on, guarded by a conditional write on the
+  current round index, so two simultaneous polls cannot skip a round between
+  them. There is no "next round" button and no scheduler to fail.
+- **Scoring is the single-player engine, unchanged.** An arena point means
+  exactly what a daily point means, and arena answers feed the same rarity
+  statistics — an answer is no rarer for having been given in a room of eight.
+
+Transport is polling at 1.5 seconds rather than WebSockets. A socket server
+is a second process to run and supervise, and this has to deploy as one
+Next.js build; at a one-minute round, polling is indistinguishable from a
+push and degrades instead of disconnecting.
+
+**Ran:** `npx vitest run tests/arena.integration.test.ts`
+
+**Result:** 26 tests passing. They cover room creation and the
+look-alike-free code alphabet, idempotent joining, the eight-player cap,
+host-only start, the two-player minimum, identical question and deadline for
+every player, answer-pool leakage, one scoring answer per player per round, a
+wrong answer costing nothing, another player's answer staying hidden while
+the round is live and appearing once it closes, late answers, clock-driven
+advancement, concurrent polls, completion, and host handover.
+
+**Issue found and fixed — a real design flaw, caught by a failing test.** An
+answer typed in the final moment of a round arrived after the room had moved
+on and was judged against the *next* question, one the player had not read.
+Had the text happened to be valid there, they would have scored on a question
+they never saw. The submit call now carries the round the player believes
+they are answering, and a stale round is discarded outright rather than
+quietly re-aimed.
 
 ---
 
 ## Phase 9 — Quality assurance · PARTIAL
 
-Done: typecheck, lint, production build, full test suite, the HTTP gate, the
-dataset gate, and the scoring distribution report — all passing, all listed
-above with their output.
+Done: typecheck, lint, production build, full test suite (217 tests), the
+HTTP gate, the dataset gate, and the scoring distribution report — all
+passing, all listed above with their output.
 
 Not yet done: a responsive sweep at real breakpoints in a browser, an
 accessibility audit beyond the structural work already in place (skip link,
@@ -375,9 +413,9 @@ Working and verified end to end: registration and sign-in, the Daily Deep
 Dive, all seven rounds, the countdown, unlimited retries, alias and symbol
 recognition, collision safety, rarity scoring from the implemented model,
 score accumulation, the results screen, both leaderboards, deterministic
-daily challenges, score sharing, the responsive layout as authored, the test
-suite, and the production build.
+daily challenges, score sharing, the Multiplayer Arena, the responsive layout
+as authored, the test suite, and the production build.
 
 **Not production ready.** Deployment is unverified, there is no production
-database, no HTTPS termination, no backup story, no monitoring, and
-multiplayer does not exist. See `KNOWN_ISSUES.md`.
+database, no HTTPS termination, no backup story and no monitoring. See
+`KNOWN_ISSUES.md`.

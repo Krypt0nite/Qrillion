@@ -48,15 +48,19 @@ implements what happens to live sessions when it changes.
 
 ## Functional gaps
 
-### 5. Multiplayer Arena does not exist
+### 5. Multiplayer Arena polls rather than pushes, and abandoned rooms linger
 
-The `Match` and `MatchPlayer` models are in the schema and **nothing reads or
-writes them**. There is no lobby, no matchmaking, no realtime transport, and
-no entry point in the UI.
+The Arena is built and tested, but its transport is a 1.5-second poll of
+`/api/arena/state`, not a WebSocket. At a one-minute round this is
+indistinguishable from a push and it degrades rather than disconnecting — but
+it is one request per player per 1.5 seconds, and the poll is also what
+advances the match.
 
-Fair multiplayer needs server-authoritative timing and synchronisation that
-has not been built. A version where one player's latency changes their score
-would be worse than no version.
+The consequence: if every player in a running match closes their tab, the row
+stays `running` for ever, because nothing is left to poll it. Lobbies expire
+after two hours and are cleared when their host opens another; running
+matches are not swept at all. A periodic job marking stale running matches
+`abandoned` would settle it.
 
 ### 6. Tier 7 is still the thinnest band
 

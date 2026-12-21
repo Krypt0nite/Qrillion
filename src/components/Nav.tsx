@@ -18,6 +18,7 @@ import { Mark, Wordmark, cx, Button } from '@/components/ui';
 const LINKS = [
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/play', label: 'Play' },
+  { href: '/arena', label: 'Arena' },
   { href: '/leaderboard', label: 'Leaderboard' },
   { href: '/history', label: 'History' },
   { href: '/profile', label: 'Profile' },
@@ -29,8 +30,9 @@ export default function Nav() {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
 
-  // A run owns the whole viewport.
-  const hidden = /^\/play\/[^/]+$/.test(pathname);
+  // A run owns the whole viewport, and so does an arena room: both have a
+  // clock running, and neither should offer a one-click way to lose it.
+  const hidden = /^\/play\/[^/]+$/.test(pathname) || /^\/arena\/[^/]+$/.test(pathname);
 
   if (hidden) return null;
 
