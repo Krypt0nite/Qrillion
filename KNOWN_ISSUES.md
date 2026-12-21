@@ -104,6 +104,45 @@ be stored. The model is dead weight in the schema.
 
 ---
 
+### Cloudflare port: audit findings from the OpenNext toolchain
+
+`npm audit` reports **9 vulnerabilities (5 moderate, 4 high)**, all of them on
+one path introduced by the Cloudflare port:
+
+```
+terser  <-  @node-minify/terser  <-  @opennextjs/aws  <-  @opennextjs/cloudflare
+```
+
+There were none before this port. They are not fixable from here: the chain is
+pinned by `@opennextjs/aws`, and `npm audit fix --force` would downgrade
+`@opennextjs/cloudflare` below the version that makes the Prisma D1 client work
+at all.
+
+**Scope, stated precisely:** terser is a minifier that runs at build time. It
+does not execute in the deployed Worker and is not in any request path. A
+compromise there would be a compromise of the build machine, not of a player's
+session. That is a real risk and a smaller one than the bare count suggests.
+
+`@opennextjs/cloudflare` is a runtime dependency rather than a dev one because
+`src/lib/db.ts` imports `getCloudflareContext` from it. The heavy
+`@opennextjs/aws` subtree underneath it is build-only.
+
+**Workaround:** none needed for the deployed Worker. Watch for an
+`@opennextjs/aws` release that moves off the vulnerable terser range.
+
+### Cloudflare port: OpenNext is not fully supported on Windows
+
+The build prints `OpenNext is not fully compatible with Windows` and then
+`EINVAL: invalid argument, copyfile ... [externals]_node:buffer_...`, because
+NTFS forbids a colon in a filename. The Worker it produced still passed all 66
+end-to-end checks, so the file it failed to copy was not load-bearing in this
+configuration.
+
+That is an observation about one build, not a guarantee. **Build releases on
+Linux or WSL**, where the step does not arise. See `DEPLOYMENT.md`.
+
+---
+
 ## Quality assurance not yet done
 
 ### 9. No browser-driven test

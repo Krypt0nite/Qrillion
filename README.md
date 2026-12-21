@@ -43,20 +43,15 @@ npm run dev                   # http://localhost:3000
 
 ### Environment
 
-`.env.example` lists every variable. Only one needs a value you must
-generate:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
-```
-
-Put that in `AUTH_SECRET`. The defaults for everything else work as they are.
+`.env.example` lists every variable, and every default works as it stands.
+There is no secret to generate: session tokens are 32 random bytes of which
+only the SHA-256 is stored, so nothing is signed and there is nothing for a key
+to protect. To invalidate every session, clear the `Session` table.
 
 | Variable | Default | Notes |
 | --- | --- | --- |
 | `DATABASE_PROVIDER` | `sqlite` | `sqlite` or `postgresql` |
 | `DATABASE_URL` | `file:./prisma/qrillion.db` | |
-| `AUTH_SECRET` | *(none — you must set it)* | 48 random bytes |
 | `SESSION_DAYS` | `30` | |
 | `APP_URL` | `http://localhost:3000` | |
 | `WIKIMEDIA_USER_AGENT` | a generic tool identifier | Carries no personal data by design |
