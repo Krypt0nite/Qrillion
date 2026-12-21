@@ -5,9 +5,26 @@
 // and parsed through zod at the boundary. Switch providers with:
 //   npm run db:use:postgres   (rewrites the provider line below)
 
+// Two clients from one schema, because this app runs on two runtimes.
+//
+//   client    -> Node: the dev server, the seed and dataset scripts, and the
+//                Vitest suite, all talking to a local SQLite file.
+//   clientCf  -> Cloudflare workerd: the deployed Worker, talking to D1.
+//
+// `runtime` is not cosmetic. Omit it for the Worker and the build succeeds but
+// every query dies with "Wasm code generation disallowed by embedder", because
+// the Node client ships a WebAssembly query engine that workerd will not let it
+// instantiate.
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
   output   = "../src/generated/prisma"
+  runtime  = "nodejs"
+}
+
+generator clientCf {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma-cf"
+  runtime  = "cloudflare"
 }
 
 datasource db {

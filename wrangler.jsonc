@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qrillion",
+  "main": ".open-next/worker.js",
+
+  // nodejs_compat is required: the auth layer uses node:crypto scrypt, which
+  // was verified byte-identical to Node's output on workerd before this was
+  // written. global_fetch_strictly_public is what OpenNext asks for.
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "qrillion" }
+  ],
+
+  // src/lib/db.ts looks for exactly this binding name to decide it is on
+  // workerd. database_id is filled in by `npm run cf:db:create`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "qrillion",
+      "database_id": "PLACEHOLDER_RUN_cf:db:create",
+      "migrations_dir": "prisma/migrations"
+    }
+  ],
+
+  "observability": { "enabled": true }
+}

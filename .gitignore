@@ -15,3 +15,8 @@ next-env.d.ts
 coverage/
 .cache/
 src/generated/
+
+# Cloudflare build output
+.open-next/
+.wrangler/
+.dev.vars
