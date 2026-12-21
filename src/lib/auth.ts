@@ -43,8 +43,12 @@ export async function hashPassword(password: string): Promise<string> {
   return `scrypt$${SCRYPT_N}$${SCRYPT_r}$${SCRYPT_p}$${salt.toString('base64url')}$${key.toString('base64url')}`;
 }
 
-export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+export async function verifyPassword(password: string, stored: string | null): Promise<boolean> {
   try {
+    // A guest has no password hash, so there is nothing to verify against and
+    // no password can ever match. Callers still pass a dummy hash when the
+    // user is absent, to keep the timing of a failed login flat.
+    if (!stored) return false;
     const [scheme, n, r, p, saltB64, keyB64] = stored.split('$');
     if (scheme !== 'scrypt') return false;
     const salt = Buffer.from(saltB64!, 'base64url');
@@ -67,6 +71,30 @@ export async function verifyPassword(password: string, stored: string): Promise<
 
 const sha256 = (s: string) => crypto.createHash('sha256').update(s).digest('hex');
 
+/** A display name for a new guest. Not unique, and not required to be. */
+function guestName(): string {
+  // Four digits from the CSPRNG: enough to tell two guests apart on a
+  // leaderboard-less screen, short enough to read aloud.
+  const n = crypto.randomInt(1000, 10000);
+  return `Guest ${n}`;
+}
+
+/**
+ * Creates a credential-less account and returns its session token.
+ *
+ * A guest is an ordinary User row with email and passwordHash null. That is
+ * deliberate: every downstream system - games, rounds, server-authoritative
+ * timing, scoring, reveals, achievements - then works unchanged, because
+ * nothing below the session layer has any idea the account is temporary.
+ */
+export async function createGuest(): Promise<{ id: string; token: string; displayName: string }> {
+  const displayName = guestName();
+  const user = await db.user.create({
+    data: { displayName, isGuest: true, email: null, passwordHash: null },
+  });
+  return { id: user.id, token: await createSession(user.id), displayName };
+}
+
 export async function createSession(userId: string): Promise<string> {
   const token = crypto.randomBytes(32).toString('base64url');
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 86_400_000);
@@ -78,7 +106,10 @@ export async function createSession(userId: string): Promise<string> {
 
 export interface SessionUser {
   id: string;
-  email: string;
+  /** Null for a guest: there is no address until the account is claimed. */
+  email: string | null;
+  /** True while the account has no credentials. Guests are excluded from leaderboards. */
+  isGuest: boolean;
   displayName: string;
   xp: number;
   level: number;
@@ -105,7 +136,7 @@ export async function currentUser(): Promise<SessionUser | null> {
     }
     const u = session.user;
     return {
-      id: u.id, email: u.email, displayName: u.displayName,
+      id: u.id, email: u.email, isGuest: u.isGuest, displayName: u.displayName,
       xp: u.xp, level: u.level, title: u.title,
       streakCurrent: u.streakCurrent, streakBest: u.streakBest,
     };

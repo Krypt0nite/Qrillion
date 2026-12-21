@@ -34,11 +34,19 @@ datasource db {
 // ---------------------------------------------------------------- identity
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  passwordHash String
-  displayName  String
-  createdAt    DateTime @default(now())
+  id String @id @default(cuid())
+
+  // Null for guests. A guest is a real row with real games and real scores,
+  // just no credentials: there is nothing to sign in WITH until they claim the
+  // account, at which point these are filled in and isGuest flips false.
+  // SQLite permits many NULLs under a UNIQUE constraint, so guests do not
+  // collide with one another.
+  email        String? @unique
+  passwordHash String?
+  isGuest      Boolean @default(false)
+
+  displayName String
+  createdAt   DateTime @default(now())
 
   xp            Int      @default(0)
   level         Int      @default(1)

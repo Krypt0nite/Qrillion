@@ -74,7 +74,8 @@ export const api = {
 
 export interface SessionUser {
   id: string;
-  email: string;
+  email: string | null;
+  isGuest: boolean;
   displayName: string;
   xp: number;
   level: number;

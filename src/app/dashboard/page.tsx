@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Flame, Trophy, Target, Gauge } from 'lucide-react';
 import { api, ApiError, type LeaderRow, type ProfilePayload } from '@/lib/client';
 import { useRequireUser } from '@/components/Session';
+import { GuestBanner } from '@/components/GuestBanner';
 import {
   Button, Eyebrow, Empty, LinkButton, Meter, Notice, Panel, Pill, Skeleton, Stat, cx,
 } from '@/components/ui';
@@ -78,6 +79,8 @@ export default function Dashboard() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-10 sm:py-12">
       {error && <div className="mb-6"><Notice>{error}</Notice></div>}
+
+      <GuestBanner className="mb-6" />
 
       {/* ------------------------------------------------------- greeting */}
       <div className="mb-8">

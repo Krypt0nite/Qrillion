@@ -18,6 +18,8 @@ interface SessionState {
   loading: boolean;
   refresh: () => Promise<void>;
   signOut: () => Promise<void>;
+  /** Start a credential-less session, or return the one already held. */
+  playAsGuest: () => Promise<SessionUser | null>;
 }
 
 const Ctx = React.createContext<SessionState>({
@@ -25,6 +27,7 @@ const Ctx = React.createContext<SessionState>({
   loading: true,
   refresh: async () => {},
   signOut: async () => {},
+  playAsGuest: async () => null,
 });
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
@@ -51,6 +54,14 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     void refresh();
   }, [refresh]);
 
+  const playAsGuest = React.useCallback(async () => {
+    // The route is idempotent on an existing session, so a double click
+    // cannot abandon a run in progress by issuing a second identity.
+    const guest = await api.post<SessionUser>('/api/auth/guest');
+    setUser(guest);
+    return guest;
+  }, []);
+
   const signOut = React.useCallback(async () => {
     try {
       await api.post('/api/auth/logout');
@@ -62,8 +73,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   const value = React.useMemo(
-    () => ({ user, loading, refresh, signOut }),
-    [user, loading, refresh, signOut],
+    () => ({ user, loading, refresh, signOut, playAsGuest }),
+    [user, loading, refresh, signOut, playAsGuest],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

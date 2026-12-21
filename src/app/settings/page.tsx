@@ -155,11 +155,21 @@ export default function SettingsPage() {
       {/* -------------------------------------------------------- email */}
       <Panel className="mt-5 px-6 py-6">
         <Eyebrow>Email</Eyebrow>
-        <p className="numeral mt-2 text-sm text-ink-2">{user.email}</p>
-        <p className="mt-2 text-xs text-ink-3">
-          Used only to sign in. It is not shown to other players and is not
-          sent anywhere outside this application.
-        </p>
+        {user.email ? (
+          <>
+            <p className="numeral mt-2 text-sm text-ink-2">{user.email}</p>
+            <p className="mt-2 text-xs text-ink-3">
+              Used only to sign in. It is not shown to other players and is not
+              sent anywhere outside this application.
+            </p>
+          </>
+        ) : (
+          <p className="mt-2 text-sm text-ink-3">
+            None. You are playing as a guest, so there is no address attached to
+            this account and no way to recover it if this browser forgets the
+            session. Creating an account claims what you have already played.
+          </p>
+        )}
       </Panel>
 
       {/* ------------------------------------------------------ sessions */}

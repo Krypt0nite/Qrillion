@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     jar.set({ ...sessionCookieOptions(), value: token });
 
     return ok({
-      id: user.id, email: user.email, displayName: user.displayName,
+      id: user.id, email: user.email, isGuest: user.isGuest, displayName: user.displayName,
       xp: user.xp, level: user.level, title: user.title,
       streakCurrent: user.streakCurrent, streakBest: user.streakBest,
     });

@@ -150,6 +150,60 @@ async function main() {
   const guarded = await call('/api/game/start', { json: { mode: 'daily' } });
   check('starting a game while signed out is 401', guarded.status === 401, guarded.status);
 
+  // -- guest play --------------------------------------------------------
+  // The whole point of guest mode is that none of the above is required, so it
+  // is exercised here BEFORE any account exists, on its own session, and torn
+  // down again so the registration checks below start from a clean browser.
+  console.log('\nguest play');
+  const gTag = crypto.randomBytes(6).toString('hex');
+
+  const g1 = await call<{ id: string; isGuest: boolean; email: string | null; displayName: string }>(
+    '/api/auth/guest', { method: 'POST' },
+  );
+  check('a guest session can be created with no credentials', g1.ok, g1.error);
+  check('creating a guest issues a session cookie', cookie.startsWith('qrillion_session='));
+  check('the guest is flagged as one', g1.data?.isGuest === true, g1.data);
+  check('the guest carries no email address', g1.data?.email === null, g1.data?.email);
+  check('the guest response carries no password hash', !g1.raw.includes('scrypt$'));
+
+  const gMe = await call<{ user: { id: string; isGuest: boolean } }>('/api/auth/me');
+  check('the guest session resolves to that player', gMe.data?.user.id === g1.data?.id);
+
+  const g2 = await call<{ id: string }>('/api/auth/guest', { method: 'POST' });
+  check('asking again reuses the guest rather than orphaning it', g2.data?.id === g1.data?.id);
+
+  const gStart = await call<{ gameId: string; totalRounds: number }>(
+    '/api/game/start', { json: { mode: 'daily' } },
+  );
+  check('a guest can start the daily run', gStart.ok, gStart.error);
+  check('the guest run has seven rounds too', gStart.data?.totalRounds === 7, gStart.data?.totalRounds);
+
+  const gBoard = await call<{ rows: { isYou: boolean }[]; guestExcluded: boolean }>(
+    '/api/leaderboard?scope=daily',
+  );
+  check('the leaderboard tells the guest they are not ranked', gBoard.data?.guestExcluded === true, gBoard.data?.guestExcluded);
+  check('and does not list them', (gBoard.data?.rows ?? []).every((r) => !r.isYou));
+
+  // Claiming: the same row gains credentials, it is not replaced, and the
+  // browser is not signed out by its own success.
+  const cookieBeforeClaim = cookie;
+  const claim = await call<{ id: string; isGuest: boolean; displayName: string }>(
+    '/api/auth/register',
+    { json: { email: `guest-${gTag}@qrillion.test`, password: `guest-${gTag}-passphrase`, displayName: `Claimed ${gTag.slice(0, 4)}` } },
+  );
+  check('a guest can claim the account they are already playing', claim.ok, claim.error);
+  check('claiming keeps the same player row', claim.data?.id === g1.data?.id, { was: g1.data?.id, now: claim.data?.id });
+  check('and clears the guest flag', claim.data?.isGuest === false, claim.data?.isGuest);
+  check('claiming does not re-issue the session cookie', cookie === cookieBeforeClaim);
+
+  const claimedBoard = await call<{ guestExcluded: boolean }>('/api/leaderboard?scope=daily');
+  check('the claimed player is ranked again', claimedBoard.data?.guestExcluded === false, claimedBoard.data?.guestExcluded);
+
+  await call('/api/auth/logout', { method: 'POST' });
+  cookie = '';
+  const afterGuest = await call<{ user: unknown }>('/api/auth/me');
+  check('signing the claimed guest out clears the session', afterGuest.data !== null && (afterGuest.data as { user: unknown }).user === null);
+
   // -- registration ------------------------------------------------------
   const tag = crypto.randomBytes(6).toString('hex');
   const email = `smoke-${tag}@qrillion.test`;

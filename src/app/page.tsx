@@ -4,8 +4,9 @@ import * as React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Clock, Layers, ShieldCheck, Sparkles } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useSession } from '@/components/Session';
-import { LinkButton, Mark, Panel, Eyebrow, Pill } from '@/components/ui';
+import { Button, LinkButton, Mark, Panel, Eyebrow, Pill } from '@/components/ui';
 import { DISCIPLINES, DISCIPLINE_META } from '@/data/questions/types';
 
 /**
@@ -26,7 +27,22 @@ const fade = {
 };
 
 export default function Landing() {
-  const { user, loading } = useSession();
+  const { user, loading, playAsGuest } = useSession();
+  const router = useRouter();
+  const [starting, setStarting] = React.useState(false);
+  const [guestError, setGuestError] = React.useState<string | null>(null);
+
+  const startGuest = React.useCallback(async () => {
+    setStarting(true);
+    setGuestError(null);
+    try {
+      await playAsGuest();
+      router.push('/play');
+    } catch (e) {
+      setGuestError(e instanceof Error ? e.message : 'Could not start a game. Try again.');
+      setStarting(false);
+    }
+  }, [playAsGuest, router]);
 
   return (
     <div className="mx-auto max-w-6xl px-5">
@@ -51,6 +67,12 @@ export default function Landing() {
             Obscurity is an art.
           </span>
         </motion.h1>
+
+        {!loading && !user && (
+          <motion.p custom={4} variants={fade} className="mt-3 text-sm text-ink-3">
+            {guestError ?? 'No account needed. Your score is kept in this browser; create an account later to keep it for good.'}
+          </motion.p>
+        )}
 
         <motion.p
           initial="hidden"
@@ -77,11 +99,18 @@ export default function Landing() {
             </LinkButton>
           ) : (
             <>
-              <LinkButton href="/register" className="px-6 py-3">
-                Start descending <ArrowRight size={15} />
+              <Button
+                className="px-6 py-3"
+                busy={starting}
+                onClick={startGuest}
+              >
+                Play now <ArrowRight size={15} />
+              </Button>
+              <LinkButton href="/register" tone="ghost" className="px-6 py-3">
+                Create an account
               </LinkButton>
               <LinkButton href="/login" tone="ghost" className="px-6 py-3">
-                I have an account
+                Sign in
               </LinkButton>
             </>
           )}

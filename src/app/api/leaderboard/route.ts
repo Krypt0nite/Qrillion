@@ -22,7 +22,11 @@ export async function GET(req: Request) {
     const me = await currentUser();
 
     if (scope === 'alltime') {
+      // Guests are excluded from every board. They are trivially cheap to
+      // create, so counting them would turn the leaderboard into a measure of
+      // how many times someone pressed "play without an account".
       const users = await db.user.findMany({
+        where: { isGuest: false },
         orderBy: [{ xp: 'desc' }, { createdAt: 'asc' }],
         take: limit,
         select: { id: true, displayName: true, xp: true, level: true, title: true },
@@ -34,14 +38,21 @@ export async function GET(req: Request) {
 
       let yourRank: number | null = null;
       if (me) {
-        const ahead = await db.user.count({ where: { xp: { gt: me.xp } } });
-        yourRank = ahead + 1;
+        // A guest has no rank, because a guest is not on the board.
+        if (!me.isGuest) {
+          const ahead = await db.user.count({ where: { isGuest: false, xp: { gt: me.xp } } });
+          yourRank = ahead + 1;
+        }
       }
-      return ok({ scope, rows, yourRank, total: await db.user.count() });
+      return ok({
+        scope, rows, yourRank,
+        total: await db.user.count({ where: { isGuest: false } }),
+        guestExcluded: me?.isGuest === true,
+      });
     }
 
     const games = await db.game.findMany({
-      where: { mode: 'daily', dayKey: day, status: 'complete' },
+      where: { mode: 'daily', dayKey: day, status: 'complete', user: { isGuest: false } },
       orderBy: [{ totalScore: 'desc' }, { finishedAt: 'asc' }],
       take: limit,
       include: { user: { select: { id: true, displayName: true, level: true, title: true } } },
@@ -53,23 +64,26 @@ export async function GET(req: Request) {
     }));
 
     let yourRank: number | null = null;
-    if (me) {
+    if (me && !me.isGuest) {
       const mine = await db.game.findUnique({
         where: { userId_mode_dayKey: { userId: me.id, mode: 'daily', dayKey: day } },
       });
       if (mine && mine.status === 'complete') {
         const ahead = await db.game.count({
-          where: { mode: 'daily', dayKey: day, status: 'complete', totalScore: { gt: mine.totalScore } },
+          where: {
+            mode: 'daily', dayKey: day, status: 'complete',
+            user: { isGuest: false }, totalScore: { gt: mine.totalScore },
+          },
         });
         yourRank = ahead + 1;
       }
     }
 
     const total = await db.game.count({
-      where: { mode: 'daily', dayKey: day, status: 'complete' },
+      where: { mode: 'daily', dayKey: day, status: 'complete', user: { isGuest: false } },
     });
 
-    return ok({ scope, day, rows, yourRank, total });
+    return ok({ scope, day, rows, yourRank, total, guestExcluded: me?.isGuest === true });
   } catch (e) {
     return serverError(e);
   }
