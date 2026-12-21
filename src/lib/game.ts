@@ -506,24 +506,31 @@ async function awardProgression(userId: string, gameId: string): Promise<void> {
     },
   });
 
-  // Discipline mastery
+  // Discipline mastery.
+  //
+  // `bestRarity` must only ever go up, which a Prisma upsert cannot express:
+  // there is no `max` operator. So the existing row is read first and the
+  // larger of the two values is written explicitly.
   for (const f of answered) {
-    await db.disciplineMastery.upsert({
-      where: { userId_discipline: { userId, discipline: f.discipline } },
-      create: { userId, discipline: f.discipline, xp: f.points, roundsWon: 1, bestRarity: f.rarity },
-      update: {
-        xp: { increment: f.points },
-        roundsWon: { increment: 1 },
-        bestRarity: { set: f.rarity },
-      },
-    });
-  }
-  // bestRarity must only ever go up; the upsert above cannot express that.
-  for (const f of answered) {
-    const m = await db.disciplineMastery.findUnique({
-      where: { userId_discipline: { userId, discipline: f.discipline } },
-    });
-    if (m && f.rarity < m.bestRarity) continue;
+    const key = { userId_discipline: { userId, discipline: f.discipline } };
+    const existing = await db.disciplineMastery.findUnique({ where: key });
+    if (existing) {
+      await db.disciplineMastery.update({
+        where: key,
+        data: {
+          xp: { increment: f.points },
+          roundsWon: { increment: 1 },
+          bestRarity: Math.max(existing.bestRarity, f.rarity),
+        },
+      });
+    } else {
+      await db.disciplineMastery.create({
+        data: {
+          userId, discipline: f.discipline,
+          xp: f.points, roundsWon: 1, bestRarity: f.rarity,
+        },
+      });
+    }
   }
 
   const mastery = await db.disciplineMastery.findMany({ where: { userId } });

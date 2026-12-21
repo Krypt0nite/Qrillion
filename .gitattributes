@@ -1,0 +1,10 @@
+# Author everything with LF. Without this, Windows checkouts rewrite every
+# file and the diffs become unreadable for anyone on another platform.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.db binary

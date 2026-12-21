@@ -1,0 +1,166 @@
+# QRILLION — known issues
+
+Unresolved problems, with their workarounds where one exists. Nothing here is
+hidden in a commit message or a code comment; if it is a real limitation, it
+is on this page.
+
+Last updated: 2026-12-21.
+
+---
+
+## Blocking production deployment
+
+### 1. No deployment has ever been attempted
+
+**Status:** unverified, not failed.
+
+The application builds (`npx next build`, 24 routes) and runs
+(`npx next start`, verified by 66 HTTP checks). It has never been deployed
+anywhere. No hosting target is configured, no domain, no HTTPS termination,
+no process supervision, no log aggregation and no uptime monitoring.
+
+The brief forbids creating paid infrastructure without asking, so none was
+created. **The claim "production ready" is not made.**
+
+### 2. No production database has been provisioned or tested
+
+Development runs on SQLite. The PostgreSQL adapter is wired and the schema
+avoids every PostgreSQL-only Prisma type precisely so it can move, but
+*no Postgres instance has ever been connected to*. The environment had
+neither PostgreSQL installed nor a running Docker daemon.
+
+**Before going live:** stand up Postgres, set `DATABASE_PROVIDER=postgresql`
+and `DATABASE_URL`, run `npx prisma db push`, run `npm run seed`, then run
+`npx tsx scripts/e2e-smoke.ts` against it. The smoke test refuses to clear
+rate-limit counters on any non-local host, so run it against a staging
+instance, never production.
+
+### 3. No backup or restore procedure
+
+Not designed, not written, not tested.
+
+### 4. `AUTH_SECRET` rotation is undefined
+
+The variable exists and is generated per environment. Nothing documents or
+implements what happens to live sessions when it changes.
+
+---
+
+## Functional gaps
+
+### 5. Multiplayer Arena does not exist
+
+The `Match` and `MatchPlayer` models are in the schema and **nothing reads or
+writes them**. There is no lobby, no matchmaking, no realtime transport, and
+no entry point in the UI.
+
+Fair multiplayer needs server-authoritative timing and synchronisation that
+has not been built. A version where one player's latency changes their score
+would be worse than no version.
+
+### 6. Tier 7 has only 7 questions
+
+The thinnest band in the bank. It satisfies the daily builder — which needs
+exactly one tier-7 question per run — but a player doing many Expert runs
+will see repeats quickly.
+
+**Workaround:** none needed for daily play. Expanding this band is the single
+highest-value content task remaining.
+
+### 7. Pageview priors are only partially fetched
+
+`src/data/priors.json` holds 325 of 1509 article titles (318 resolved, 7
+genuinely absent, zero rate-limit failures). Wikimedia was throttling heavily
+during the fetch — roughly 4.6 seconds per article once backoff engaged — and
+the run was cut short by its time budget.
+
+**Impact is small and bounded:** every answer has a curated prior, and the
+seeder records `priorSource` as `curated` or `blended` per answer. Scoring is
+correct either way; the blended answers are simply better calibrated.
+
+**Workaround:** `npm run priors:fetch` is resumable and additive. It skips
+everything already cached and only a definitive 404 is cached as absent, so
+re-running picks up where it stopped. Run it again, then `npm run seed`.
+Seeding preserves `realPicks` and `totalPlayers`, so this is safe at any time.
+
+### 8. `DailyChallenge` model is unused
+
+Daily runs are derived deterministically from the date, so nothing needs to
+be stored. The model is dead weight in the schema.
+
+---
+
+## Quality assurance not yet done
+
+### 9. No browser-driven test
+
+Every page returns 200 and contains its expected content, and the full API is
+verified over real HTTP. But no automated test drives an actual browser, so
+hydration errors, layout breakage at specific breakpoints, and interaction
+bugs would not be caught by CI.
+
+The responsive layout has been authored against standard breakpoints and
+reviewed in markup, not observed in a rendering engine.
+
+### 10. No accessibility audit
+
+Structural work is in place: a skip link, visible focus outlines everywhere,
+`prefers-reduced-motion` honoured, ARIA on meters and the round timer, the
+timer announced coarsely rather than ten times a second, `aria-pressed` on
+toggles, and `aria-current` on the active nav item.
+
+None of it has been checked with a screen reader or an automated audit tool.
+Colour contrast has been designed for but not measured.
+
+### 11. No load testing
+
+The rate limits (5 registrations / 15 min per IP, 40 submissions / 20 s per
+player, 120 round serves / minute) are reasoned rather than measured. The
+database-backed limiter adds a write per request on hot paths, which has not
+been profiled.
+
+---
+
+## Smaller things
+
+### 12. The rate limiter is a fixed window
+
+Coarse by design — the limits exist to stop brute-forcing and answer
+enumeration, not to shape traffic precisely. A determined attacker can send
+two full windows' worth of traffic across a window boundary. A sliding
+window would fix it.
+
+### 13. The limiter fails open
+
+If the `RateLimit` table is unreachable, `rateLimit()` returns `allowed`. A
+limiter outage that takes the whole API down with it would be the worse
+failure, but this is a deliberate trade and should be revisited if abuse
+appears.
+
+### 14. One ESLint rule is suppressed, in one place
+
+`react-hooks/set-state-in-effect` is disabled on the session fetch in
+`src/components/Session.tsx`. The rule cannot see that `refresh` only sets
+state after an `await`. Every other instance of this rule was fixed
+structurally rather than suppressed.
+
+### 15. `next lint` is gone
+
+Next 16 removes it. The project uses a flat `eslint.config.mjs` and
+`npm run lint` calls the ESLint CLI directly. Noted because the Next
+documentation still references the old command in places.
+
+---
+
+## Not issues, recorded to prevent re-litigation
+
+- **`prisma db push --force-reset` was removed, not worked around.** Prisma 7
+  refuses that flag for AI agents without explicit human consent. The test
+  harness deletes its database file before pushing, so the destructive flag
+  bought nothing.
+- **55 question pools have fewer than 20 answers.** This is expected, not a
+  defect. The scoring engine damps rarity in small pools by
+  `sqrt(poolSize / 20)` precisely because of it. Pools below 9 answers carry
+  a written justification, enforced by the dataset gate.
+- **168 aliases are no-ops** — the normalizer already folds them. That is
+  evidence the engine works, not redundancy to clean up.
