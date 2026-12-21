@@ -420,6 +420,28 @@ page, and any load testing.
 
 ---
 
+## Prior calibration — complete · 2026-12-21
+
+The Wikimedia pageview pass finished. `src/data/priors.json` now covers all
+**1,509** article titles the bank references: **1,447 resolved** to real
+monthly pageview figures, **62 absent** from Wikipedia entirely. Zero
+rate-limit responses were cached as absent — only a definitive 404 is.
+
+Reseeded against the complete cache: 134 questions, 2,708 answers,
+**2,152 blended with pageview signal, 556 curated only** (previously 1,710 /
+998). 28 live submission counts preserved across the reseed.
+
+**Verified after the recalibration:** full suite **219/219 passing**, and the
+cold-start score distribution is unmoved — min 10, p10 15, p25 27, median 51,
+p75 76, p90 95, max 100, mean 52.2, **flat pools: 0**. Better-calibrated
+priors shifted individual answers without distorting the curve, which is the
+outcome the smoothing model is supposed to produce.
+
+Mean monthly views across the resolved titles: min 38, median 6,917,
+max 582,448.
+
+---
+
 ## Phase 10 — Delivery · PARTIAL
 
 `README.md`, `ARCHITECTURE.md` and this file exist. Nothing has been deployed,

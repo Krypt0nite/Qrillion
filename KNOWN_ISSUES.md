@@ -71,20 +71,25 @@ but a player doing many Expert runs will see repeats sooner than elsewhere.
 **Workaround:** none needed for daily play. More depth is the highest-value
 content task remaining.
 
-### 7. Pageview priors are only partially fetched
+### 7. Pageview priors: 556 answers still fall back to a curated prior
 
-`src/data/priors.json` is being filled incrementally and currently covers
-roughly 600 of about 1,800 article titles — and the bank has since grown, so
-the denominator moved. Wikimedia throttles heavily, around 4.6 seconds per
-article once backoff engages, so a full pass takes hours.
+**Resolved as far as Wikimedia allows.** `src/data/priors.json` now holds all
+1,509 article titles the bank references: 1,447 resolved to real monthly
+pageview figures and 62 have no Wikipedia article at all, so there is nothing
+left to fetch. The last seed blended 2,152 of 2,708 answers with pageview
+signal and left 556 on their curated prior.
 
-**Impact is small and bounded:** every answer has a curated prior, and the
-seeder records `priorSource` as `curated` or `blended` per answer. Scoring is
-correct either way; the blended answers are simply better calibrated.
+The gap is not a fetch failure. It is answers whose wiki handle is absent
+(those 62 titles) plus answers the seeder declined to blend. Every such answer
+still carries a hand-set curated prior, and the seeder records `priorSource`
+as `curated` or `blended` per answer, so the split is inspectable in the
+database. Scoring is correct either way; the blended answers are simply better
+calibrated. The cold-start distribution is unchanged by the recalibration:
+min 10, median 51, max 100, zero flat pools.
 
-**Workaround:** `npm run priors:fetch` is resumable and additive. It skips
-everything already cached and only a definitive 404 is cached as absent, so
-re-running picks up where it stopped. Run it again, then `npm run seed`.
+**If the bank grows:** `npm run priors:fetch` is resumable and additive. It
+skips everything already cached and only a definitive 404 is cached as absent,
+so new titles are picked up without refetching. Run it, then `npm run seed`.
 Seeding preserves `realPicks` and `totalPlayers`, so this is safe at any time.
 
 ### 8. `DailyChallenge` model is unused
