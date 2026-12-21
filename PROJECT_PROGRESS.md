@@ -87,20 +87,20 @@ tier and discipline coverage.
 **Result:**
 
 ```
-123 questions   2476 answers   mean pool 20.1
+134 questions   2708 answers   mean pool 20.2
 
-chemistry    39 q /  791 a        tier 1  10 q
-physics      31 q /  475 a        tier 2  13 q
-quantum      13 q /  242 a        tier 3  19 q
-mathematics  14 q /  328 a        tier 4  21 q
-astronomy    14 q /  296 a        tier 5  23 q
-curiosities  12 q /  344 a        tier 6  23 q
-                                  tier 7  14 q
+chemistry    42 q /  853 a        tier 1  10 q
+physics      33 q /  516 a        tier 2  13 q
+quantum      14 q /  263 a        tier 3  20 q
+mathematics  16 q /  370 a        tier 4  25 q
+astronomy    15 q /  318 a        tier 5  26 q
+curiosities  14 q /  388 a        tier 6  25 q
+                                  tier 7  15 q
 
 small pools (<20, damped rarity): 55
-aliases already folded by the normalizer (no-ops): 216
-traps flagged: 366
-answers carrying a wiki handle: 2476/2476
+aliases already folded by the normalizer (no-ops): 229
+traps flagged: 410
+answers carrying a wiki handle: 2708/2708
 
 PASS — no errors.
 ```
@@ -125,7 +125,14 @@ PASS — no errors.
    questions, the richer pool was kept **under the established question id**
    in each case, so no stored round could lose the question it points at.
 
-**Outstanding:** none. Tier 7 went from 7 questions to 14 in that expansion.
+6. A third set (`examhall-c.ts`, 11 questions) fills the corners the first
+   two left: coordination and polymer chemistry, thermodynamic quantities,
+   solid state and nuclear physics, quantum information, matrix
+   decompositions, probability distributions, observatories, open problems
+   and remarkable materials.
+
+**Outstanding:** none. Tier 7 went from 7 questions to 15 across those two
+expansions, and no tier now holds fewer than 10.
 
 ---
 
@@ -183,7 +190,7 @@ first 40 seconds**, then a linear taper to a 60% floor.
 
 **Result:** 44 scoring tests passing. Cold-start distribution across the
 whole bank: min 10, p10 15, p25 28, median 51, p75 76, p90 95, max 100,
-mean 52.5 — and **zero flat pools** (none with under 15 points of spread).
+mean 52.2 — and **zero flat pools** (none with under 15 points of spread).
 
 Worked example from the real engine, `chem.allotrope-carbon`:
 
@@ -223,7 +230,7 @@ aliases and symbols, typo suggest-then-confirm, duplicate submissions,
 trap-versus-rare scoring, server-authoritative expiry, a complete seven-round
 run, XP award, and score stability under a simulated 500-player surge.
 
-Seed: 123 questions, 2476 answers upserted, 16 achievements, and
+Seed: 134 questions, 2708 answers upserted, 16 achievements, and
 "live submission counts preserved across reseed" — reseeding never destroys
 real player data.
 

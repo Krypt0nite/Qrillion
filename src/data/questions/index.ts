@@ -7,13 +7,14 @@ import { CURIOSITIES } from './curiosities';
 import { FOUNDATIONS } from './foundations';
 import { EXAM_HALL } from './examhall';
 import { EXAM_HALL_B } from './examhall-b';
+import { EXAM_HALL_C } from './examhall-c';
 import type { Discipline, QuestionSpec } from './types';
 
 export const QUESTION_BANK: QuestionSpec[] = [
   ...CHEMISTRY, ...PHYSICS, ...QUANTUM,
   ...MATHEMATICS, ...ASTRONOMY, ...CURIOSITIES,
   ...FOUNDATIONS,
-  ...EXAM_HALL, ...EXAM_HALL_B,
+  ...EXAM_HALL, ...EXAM_HALL_B, ...EXAM_HALL_C,
 ];
 
 export function byDiscipline(d: Discipline): QuestionSpec[] {
