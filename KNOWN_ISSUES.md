@@ -209,6 +209,38 @@ Next 16 removes it. The project uses a flat `eslint.config.mjs` and
 `npm run lint` calls the ESLint CLI directly. Noted because the Next
 documentation still references the old command in places.
 
+### 16. Five question pairs duplicate each other
+
+`tests/dedup.test.ts` compares every pair of questions in the bank by prompt
+wording and by symmetric answer-pool overlap (Jaccard). It found five genuine
+duplicates, all of which predate the test:
+
+| pair | prompt | pool Jaccard |
+|---|---|---|
+| `phys.dimensionless-number` / `exam.cur.dimensionless-number` | 0.40 | **0.91** |
+| `phys.si-derived` / `found.si-unit-person` | 0.18 | 0.68 |
+| `phys.decay-mode` / `exam.phys.radiation-decay` | 0.67 | 0.45 |
+| `astro.transient-event` / `exam.astro.transient` | **1.00** | 0.41 |
+| `qm.entanglement-concept` / `exam.qm.information` | 0.56 | 0.37 |
+
+A sixth, `exam.astro.observatory` / `astro.telescope-observatory`, asks the same
+thing at tiers 4 and 7 and sits just under the pool threshold.
+
+Why it matters: a player can meet both halves of a pair in one week and be
+scored on two different rarity scales for the same knowledge, because priors and
+`realPicks` are per question.
+
+Why it is not fixed here: resolving it means retiring or rewriting one prompt
+from each pair, which changes ids that live scheduling and player history point
+at. It needs its own migration, not a side effect of adding questions.
+
+Each pair is exempted **by name, with its reason**, in `tests/dedup.test.ts`, so
+the gate still fails on any NEW duplication. Four further pairs are exempted as
+genuine subset or intrinsic-overlap relations (every synthetic element also
+lacks a stable isotope); those are not defects and are listed below.
+
+---
+
 ---
 
 ## Not issues, recorded to prevent re-litigation
@@ -221,5 +253,10 @@ documentation still references the old command in places.
   defect. The scoring engine damps rarity in small pools by
   `sqrt(poolSize / 20)` precisely because of it. Pools below 9 answers carry
   a written justification, enforced by the dataset gate.
+- **Subset questions are not duplicates.** `chem.element-actinide` shares 100
+  percent of its pool with `chem.element-any`, because every actinide is an
+  element. Containment is by design: the broader prompt says it is broader, and
+  each question carries its own priors and its own submission counts. The dedup
+  gate therefore scores pairs symmetrically, so containment scores low.
 - **168 aliases are no-ops** — the normalizer already folds them. That is
   evidence the engine works, not redundancy to clean up.

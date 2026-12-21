@@ -92,6 +92,18 @@ export const SRC = {
   ned: { label: 'NASA/IPAC Extragalactic Database (NED)', url: 'https://ned.ipac.caltech.edu/' },
   sep: { label: 'Stanford Encyclopedia of Philosophy', url: 'https://plato.stanford.edu/' },
   ads: { label: 'NASA Astrophysics Data System', url: 'https://ui.adsabs.harvard.edu/' },
+  // Added for the expansion batches. Every URL below was fetched and returned
+  // 200 before it was written here; none is a guess at a plausible address.
+  ibmq: { label: 'IBM Quantum Documentation', url: 'https://docs.quantum.ibm.com/guides' },
+  openstax: { label: 'OpenStax, University Physics Volume 3', url: 'https://openstax.org/details/books/university-physics-volume-3' },
+  wmo: { label: 'WMO International Cloud Atlas', url: 'https://cloudatlas.wmo.int/en/home.html' },
+  cern: { label: 'CERN \u2014 Accelerators', url: 'https://home.cern/science/accelerators' },
+  planetnames: { label: 'IAU/USGS Gazetteer of Planetary Nomenclature', url: 'https://planetarynames.wr.usgs.gov/' },
+  mdc: { label: 'IAU Meteor Data Center', url: 'https://www.ta3.sk/IAUC22DB/MDC2007/' },
+  nasauniv: { label: 'NASA Science \u2014 Universe', url: 'https://science.nasa.gov/universe/' },
+  iau: { label: 'International Astronomical Union', url: 'https://www.iau.org/' },
+  pops: { label: 'Stockholm Convention \u2014 Persistent Organic Pollutants', url: 'https://www.pops.int/TheConvention/ThePOPs/AllPOPs/tabid/2509/Default.aspx' },
+  iarc: { label: 'IARC Monographs on the Identification of Carcinogenic Hazards to Humans', url: 'https://monographs.iarc.who.int/' },
 } as const satisfies Record<string, SourceRef>;
 
 /** Build an AnswerSpec compactly. */

@@ -10,6 +10,7 @@ import { EXAM_HALL } from './examhall';
 import { EXAM_HALL_B } from './examhall-b';
 import { EXAM_HALL_C } from './examhall-c';
 import { DEEP_END } from './deep-end';
+import { EXPANSION_A } from './expansion-a';
 import type { Discipline, QuestionSpec } from './types';
 
 export const QUESTION_BANK: QuestionSpec[] = [
@@ -18,6 +19,7 @@ export const QUESTION_BANK: QuestionSpec[] = [
   ...FOUNDATIONS, ...FOUNDATIONS_B,
   ...EXAM_HALL, ...EXAM_HALL_B, ...EXAM_HALL_C,
   ...DEEP_END,
+  ...EXPANSION_A,
 ];
 
 export function byDiscipline(d: Discipline): QuestionSpec[] {
